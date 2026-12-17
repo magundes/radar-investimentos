@@ -11,6 +11,10 @@ REPO_DIR = Path(r"C:\Users\mathe\Documents\radar-investimentos")
 INDEX_PATH = REPO_DIR / "index.html"
 TEMPLATE_PATH = REPO_DIR / "template_base.html"
 
+# === NEWSLETTER (assinatura anual Pix R$ 12) ===
+PIX_CODE = "00020126580014br.gov.bcb.pix0136cf821f77-c9ba-4efa-8eb4-e563505519fd520400005303986540512.005802BR5924Matheus Fagundes de Cast6009Sao Paulo62230519daqr1583556340398466304FD6A"
+FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdlNc0UYvXq7WoKY3d4lU29XGWYWMCbQtP0-pRgxE243u4gEw/viewform"
+
 # Ordem, titulos e limites dos 6 eixos editoriais
 EIXOS_ORDEM = ["Bolsa Brasil & B3", "Macro", "Global", "Tech", "Cripto", "Teses"]
 EIXOS_TITULO = [
@@ -184,9 +188,22 @@ def _atualizar_noticias(template, eixos):
     template = template[:ini + len("<main>")] + "\n" + corpo + "\n    " + template[fim:]
     return template
 
+def _aplicar_newsletter(template: str) -> str:
+    if FORM_URL:
+        sep = "&" if "?" in FORM_URL else "?"
+        embed = FORM_URL + sep + "embedded=true"
+    else:
+        embed = ""
+    template = template.replace("__FORM_URL__", FORM_URL)
+    template = template.replace("__FORM_EMBED_URL__", embed)
+    return template
+
+
 def atualizar_index(eixos: list):
     with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
         template = f.read()
+
+    template = _aplicar_newsletter(template)
 
     acoes = [
         ("IBOV", 125430.0, -0.66),
