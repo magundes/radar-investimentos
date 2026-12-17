@@ -3,12 +3,33 @@ import re
 import os
 import json
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 # === CONFIGURAÇÕES ===
 REPO_DIR = Path(r"C:\Users\mathe\Documents\radar-investimentos")
 INDEX_PATH = REPO_DIR / "index.html"
 TEMPLATE_PATH = REPO_DIR / "template_base.html"
+
+# Ordem, titulos e limites dos 6 eixos editoriais
+EIXOS_ORDEM = ["Bolsa Brasil & B3", "Macro", "Global", "Tech", "Cripto", "Teses"]
+EIXOS_TITULO = [
+    "Bolsa Brasil &amp; B3 (Ações / FIIs / Dividendos)",
+    "Macro, Juros &amp; Câmbio (Brasil)",
+    "Mercados Globais: Ocidente &amp; Oriente",
+    "Tecnologia, IA &amp; Semicondutores",
+    "Criptoativos &amp; Web3 (BTC / ETH / ETFs / Regulação)",
+    "Teses &amp; Divergências de Mercado (Bull vs. Bear)",
+]
+EIXOS_TAB = [
+    "Bolsa Brasil &amp; B3",
+    "Macro, Juros &amp; Câmbio",
+    "Mercados Globais: Ocidente &amp; Oriente",
+    "Tecnologia, IA &amp; Semicondutores",
+    "Criptoativos &amp; Web3",
+    "Teses &amp; Divergências de Mercado",
+]
+LIMITE_POR_EIXO = [11, 11, 11, 11, 11, 11]
 
 def get_crypto_data():
     try:
@@ -30,6 +51,129 @@ def get_crypto_data():
 def format_ptbr(value):
     s = f"{value:,.2f}"
     return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+def _escapar(s):
+    return html.escape(s or "", quote=True)
+
+def _fonte(titulo):
+    partes = (titulo or "").rsplit(" - ", 1)
+    if len(partes) == 2:
+        fonte = partes[1].strip()
+        if 1 < len(fonte) <= 45:
+            return fonte
+    return "Radar"
+
+def _sem_fonte(titulo):
+    t = titulo or ""
+    return t.rsplit(" - ", 1)[0].strip() if " - " in t else t.strip()
+
+def _chave(titulo):
+    return re.sub(r"\s+", " ", _sem_fonte(titulo).strip().lower())
+
+def _selecionar(eixos):
+    por_nome = {}
+    for e in eixos or []:
+        nome = (e.get("nome") or "").strip()
+        por_nome.setdefault(nome, []).extend(e.get("itens") or [])
+    vistos = set()
+    selecao = []
+    for idx, nome in enumerate(EIXOS_ORDEM):
+        itens = []
+        for it in por_nome.get(nome, []):
+            titulo = (it.get("titulo") or "").strip()
+            link = (it.get("link") or "").strip()
+            if len(titulo) < 15 or not link.startswith("http"):
+                continue
+            chave = _chave(titulo)
+            if len(chave) < 10 or chave in vistos:
+                continue
+            vistos.add(chave)
+            selecao_item = {"titulo": titulo, "link": link, "fonte": _fonte(titulo)}
+            resumo = (it.get("resumo") or "").strip()
+            if resumo and chave not in _chave(resumo) and _chave(resumo) not in chave:
+                selecao_item["resumo"] = resumo
+            itens.append(selecao_item)
+            if len(itens) >= LIMITE_POR_EIXO[idx]:
+                break
+        selecao.append(itens)
+    return selecao
+
+def _resumo_ou_texto(it):
+    if it.get("resumo"):
+        return it["resumo"]
+    return f'{_sem_fonte(it["titulo"])} {it["fonte"]}'.strip()
+
+def _card_html(it):
+    p = f'\n              <p>{_escapar(_resumo_ou_texto(it))}</p>'
+    return (
+        '            <article class="card searchable">\n'
+        '              <div>\n'
+        f'                <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span></div>\n'
+        f'                <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>\n'
+        '              </div>'
+        f'{p}\n'
+        '            </article>'
+    )
+
+def _lead_html(it):
+    p = f'\n              <p>{_escapar(_resumo_ou_texto(it))}</p>'
+    return (
+        '            <article class="lead-side-card searchable">\n'
+        f'              <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span></div>\n'
+        f'              <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>{p}\n'
+        '            </article>'
+    )
+
+def _montar_noticias(selecao, data_br):
+    total = sum(len(s) for s in selecao)
+    if total == 0 or any(len(s) == 0 for s in selecao):
+        raise RuntimeError("Coleta insuficiente para montar a edicao (eixo vazio).")
+    hero_item = selecao[0][0]
+    lados = [selecao[1][0], selecao[3][0], selecao[4][0]]
+    parte = []
+    parte.append('    <section class="hero-front" data-eixo="hero">')
+    parte.append('          <article class="hero-main searchable">')
+    parte.append(f'            <div class="kicker">MANCHETE DO DIA • {EIXOS_TAB[0]}</div>')
+    parte.append(f'            <h2 class="hero-title"><a href="{_escapar(hero_item["link"])}" target="_blank" rel="noopener">{_escapar(hero_item["titulo"])}</a></h2>')
+    parte.append(f'            <p class="hero-summary">{_escapar(_sem_fonte(hero_item["titulo"]))}</p>')
+    parte.append(f'            <div class="meta-footer">{_escapar(hero_item["fonte"])}</div>')
+    parte.append('          </article>')
+    parte.append('          <aside class="hero-side">')
+    for it in lados:
+        parte.append(_lead_html(it))
+    parte.append('          </aside>')
+    parte.append('        </section>')
+    for i, itens in enumerate(selecao):
+        parte.append(f'        <section class="eixo" data-eixo="eixo-{i}">')
+        parte.append(f'          <h2 class="eixo-titulo">{EIXOS_TITULO[i]}</h2>')
+        parte.append('          <div class="grid">')
+        for it in itens:
+            parte.append(_card_html(it))
+        parte.append('          </div>')
+        parte.append('        </section>')
+    return "\n".join(parte), total
+
+def _atualizar_noticias(template, eixos):
+    selecao = _selecionar(eixos)
+    data_br = datetime.now().strftime("%d/%m/%Y")
+    corpo, total = _montar_noticias(selecao, data_br)
+
+    template = re.sub(r'<title>Radar de Investimentos — .*?</title>',
+                      f'<title>Radar de Investimentos — {data_br}</title>', template, count=1)
+    template = re.sub(r'<div class="sub">Edição de .*?</div>',
+                      f'<div class="sub">Edição de {data_br} &bull; {total} Notícias Curadas</div>', template, count=1)
+    botoes = [f'<button class="tab active" data-target="todos" onclick="filtrar(\'todos\', this)">Primeira Página ({total})</button>']
+    for i, itens in enumerate(selecao):
+        botoes.append(f'<button class="tab" data-target="eixo-{i}" onclick="filtrar(\'eixo-{i}\', this)">{EIXOS_TAB[i]} ({len(itens)})</button>')
+    template = re.sub(r'<div class="tabs">.*?</div>', '<div class="tabs">' + "".join(botoes) + '</div>',
+                      template, count=1, flags=re.DOTALL)
+
+    ini = template.find("<main>")
+    fim = template.find('<section class="newsletter-box">')
+    if ini < 0 or fim < 0 or fim < ini:
+        raise RuntimeError("Estrutura do template sem <main> ou newsletter-box.")
+    template = template[:ini + len("<main>")] + "\n" + corpo + "\n    " + template[fim:]
+    return template
 
 def atualizar_index(eixos: list):
     with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
@@ -85,17 +229,9 @@ def atualizar_index(eixos: list):
         flags=re.DOTALL
     )
 
-    noticias_html = "".join([
-        f'<article class="card"><h3><a href="{it["link"]}" target="_blank">{html.escape(it["titulo"])}</a></h3></article>'
-        for eixo in eixos for it in eixo.get("itens", []) if len(it.get("titulo", "")) >= 10
-    ])
-    template = re.sub(
-        r'(<!-- NOTICIAS_START -->)(.*?)(<!-- NOTICIAS_END -->)',
-        r'\1' + f'<div class="grid">{noticias_html}</div>' + r'\3',
-        template,
-        flags=re.DOTALL
-    )
-    
+    if eixos:
+        template = _atualizar_noticias(template, eixos)
+
     with open(INDEX_PATH, "w", encoding="utf-8") as f:
         f.write(template)
     print("index.html gerado com sucesso!")
