@@ -89,6 +89,9 @@ def _selecionar(eixos):
                 continue
             vistos.add(chave)
             selecao_item = {"titulo": titulo, "link": link, "fonte": _fonte(titulo)}
+            hora = (it.get("hora") or "").strip()
+            if hora:
+                selecao_item["hora"] = hora
             resumo = (it.get("resumo") or "").strip()
             if resumo and chave not in _chave(resumo) and _chave(resumo) not in chave:
                 selecao_item["resumo"] = resumo
@@ -97,6 +100,12 @@ def _selecionar(eixos):
                 break
         selecao.append(itens)
     return selecao
+
+def _hora_html(it):
+    hora = it.get("hora")
+    if not hora:
+        return ""
+    return f' <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">{_escapar(hora)}</span>'
 
 def _resumo_ou_texto(it):
     if it.get("resumo"):
@@ -108,7 +117,7 @@ def _card_html(it):
     return (
         '            <article class="card searchable">\n'
         '              <div>\n'
-        f'                <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span></div>\n'
+        f'                <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}</div>\n'
         f'                <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>\n'
         '              </div>'
         f'{p}\n'
@@ -119,7 +128,7 @@ def _lead_html(it):
     p = f'\n              <p>{_escapar(_resumo_ou_texto(it))}</p>'
     return (
         '            <article class="lead-side-card searchable">\n'
-        f'              <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span></div>\n'
+        f'              <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}</div>\n'
         f'              <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>{p}\n'
         '            </article>'
     )
