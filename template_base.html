@@ -158,6 +158,28 @@
     min-width: 220px;
     font-family: -apple-system, sans-serif;
   }
+  .busca-wrap { display: inline-flex; align-items: center; gap: 4px; }
+  .busca-limpar {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .busca-limpar:hover { color: var(--text); }
+  .busca-limpar.visivel { display: inline-block; }
+  .busca-vazia {
+    max-width: 1240px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+  }
   main {
     max-width: 1240px;
     margin: 28px auto;
@@ -428,7 +450,7 @@
   <nav class="sticky-nav">
     <div class="nav-inner">
       <div class="tabs"><button class="tab active" data-target="todos" onclick="filtrar('todos', this)">Primeira Página (67)</button><button class="tab" data-target="eixo-0" onclick="filtrar('eixo-0', this)">Bolsa Brasil &amp; B3 (11)</button><button class="tab" data-target="eixo-1" onclick="filtrar('eixo-1', this)">Macro, Juros &amp; Câmbio (10)</button><button class="tab" data-target="eixo-2" onclick="filtrar('eixo-2', this)">Mercados Globais: Ocidente &amp; Oriente (13)</button><button class="tab" data-target="eixo-3" onclick="filtrar('eixo-3', this)">Tecnologia, IA &amp; Semicondutores (11)</button><button class="tab" data-target="eixo-4" onclick="filtrar('eixo-4', this)">Criptoativos &amp; Web3 (11)</button><button class="tab" data-target="eixo-5" onclick="filtrar('eixo-5', this)">Teses &amp; Divergências de Mercado (11)</button></div>
-      <input type="search" id="busca" placeholder="Buscar manchete, fonte..." oninput="buscar()">
+      <span class="busca-wrap"><input type="search" id="busca" placeholder="Buscar manchete, fonte..." oninput="buscar()"><button type="button" id="buscaLimpar" class="busca-limpar" onclick="limparBusca()" aria-label="Limpar busca" title="Limpar busca (Esc)">×</button></span>
     </div>
   </nav>
   <main>
@@ -1065,22 +1087,82 @@
   </div>
 
 <script>
+  let _eixoAtivo = 'todos';
+  function normalizar(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function _textoCard(el) {
+    if (el.dataset && el.dataset.busca) return el.dataset.busca;
+    return normalizar(el.innerText);
+  }
+  function _garantirAvisoBusca() {
+    let el = document.getElementById('buscaVazia');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'buscaVazia';
+      el.className = 'busca-vazia';
+      const nav = document.querySelector('nav.sticky-nav');
+      if (nav && nav.parentNode) nav.parentNode.insertBefore(el, nav.nextSibling);
+      else document.body.insertBefore(el, document.body.firstChild);
+    }
+    return el;
+  }
   function filtrar(eixoId, btn) {
+    _eixoAtivo = eixoId;
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    const hero = document.querySelector('.hero-front');
-    if (hero) hero.style.display = (eixoId === 'todos') ? 'grid' : 'none';
-    document.querySelectorAll('.eixo').forEach(sec => {
-      sec.style.display = (eixoId === 'todos' || sec.getAttribute('data-eixo') === eixoId) ? 'block' : 'none';
+    if (btn) btn.classList.add('active');
+    aplicarFiltros();
+  }
+  function aplicarFiltros() {
+    const inp = document.getElementById('busca');
+    const q = normalizar(inp.value).trim();
+    const temTermo = q.length > 0;
+
+    document.querySelectorAll('.hero-front, .eixo').forEach(bloco => {
+      const permitido = (_eixoAtivo === 'todos' || bloco.getAttribute('data-eixo') === _eixoAtivo);
+      let visBloco = 0;
+      bloco.querySelectorAll('.searchable').forEach(card => {
+        const ok = permitido && (!temTermo || _textoCard(card).includes(q));
+        card.style.display = ok ? '' : 'none';
+        if (ok) visBloco++;
+      });
+      bloco.style.display = (permitido && visBloco > 0) ? '' : 'none';
     });
+
+    const btnLimpar = document.getElementById('buscaLimpar');
+    if (btnLimpar) btnLimpar.classList.toggle('visivel', inp.value.length > 0);
+
+    const visiveis = Array.from(document.querySelectorAll('.searchable')).filter(el => el.offsetParent !== null).length;
+    const aviso = _garantirAvisoBusca();
+    if (temTermo && visiveis === 0) {
+      aviso.textContent = 'Nenhuma notícia encontrada para “' + inp.value + '”.';
+      aviso.style.display = '';
+    } else {
+      aviso.style.display = 'none';
+    }
   }
   function buscar() {
-    const q = document.getElementById('busca').value.toLowerCase().trim();
-    document.querySelectorAll('.searchable').forEach(el => {
-      const txt = el.innerText.toLowerCase();
-      el.style.display = (!q || txt.includes(q)) ? '' : 'none';
-    });
+    if (document.getElementById('busca').value.trim() && _eixoAtivo !== 'todos') {
+      _eixoAtivo = 'todos';
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      const first = document.querySelector('.tab');
+      if (first) first.classList.add('active');
+    }
+    aplicarFiltros();
   }
+  function limparBusca() {
+    const inp = document.getElementById('busca');
+    inp.value = '';
+    aplicarFiltros();
+    inp.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      const inp = document.getElementById('busca');
+      const ov = document.getElementById('newsOverlay');
+      if (inp && inp.value && !(ov && ov.classList.contains('open'))) limparBusca();
+    }
+  });
   function toggleTheme() {
     const root = document.documentElement;
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

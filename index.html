@@ -158,6 +158,28 @@
     min-width: 220px;
     font-family: -apple-system, sans-serif;
   }
+  .busca-wrap { display: inline-flex; align-items: center; gap: 4px; }
+  .busca-limpar {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .busca-limpar:hover { color: var(--text); }
+  .busca-limpar.visivel { display: inline-block; }
+  .busca-vazia {
+    max-width: 1240px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+  }
   main {
     max-width: 1240px;
     margin: 28px auto;
@@ -419,7 +441,7 @@
 </style>
 </head>
 <body>
-  <div class="ticker-wrap"><!-- TICKER_START --><div class="rt-track"><div class="rt-group"><span class="rt-item"><strong class="rt-sym">IBOV</strong> <span data-ticker="IBOV" class="rt-price">125.430,00</span> <span data-ticker-pct="IBOV" class="rt-pct" style="color:#ff1744">-0.66% ▼</span></span><span class="rt-item"><strong class="rt-sym">PETR4</strong> <span data-ticker="PETR4" class="rt-price">38,91</span> <span data-ticker-pct="PETR4" class="rt-pct" style="color:#ff1744">-0.33% ▼</span></span><span class="rt-item"><strong class="rt-sym">VALE3</strong> <span data-ticker="VALE3" class="rt-price">54,59</span> <span data-ticker-pct="VALE3" class="rt-pct" style="color:#ff1744">-1.11% ▼</span></span><span class="rt-item"><strong class="rt-sym">ITUB4</strong> <span data-ticker="ITUB4" class="rt-price">37,97</span> <span data-ticker-pct="ITUB4" class="rt-pct" style="color:#00c853">+0.96% ▲</span></span><span class="rt-item"><strong class="rt-sym">BTC</strong> <span data-ticker="BTC" class="rt-price">260.874,00</span> <span data-ticker-pct="BTC" class="rt-pct" style="color:#00c853">+3.39% ▲</span></span><span class="rt-item"><strong class="rt-sym">ETH</strong> <span data-ticker="ETH" class="rt-price">8.267,28</span> <span data-ticker-pct="ETH" class="rt-pct" style="color:#00c853">+4.75% ▲</span></span><span class="rt-item"><strong class="rt-sym">SOL</strong> <span data-ticker="SOL" class="rt-price">326,50</span> <span data-ticker-pct="SOL" class="rt-pct" style="color:#00c853">+3.00% ▲</span></span></div><div class="rt-group"><span class="rt-item"><strong class="rt-sym">IBOV</strong> <span data-ticker="IBOV" class="rt-price">125.430,00</span> <span data-ticker-pct="IBOV" class="rt-pct" style="color:#ff1744">-0.66% ▼</span></span><span class="rt-item"><strong class="rt-sym">PETR4</strong> <span data-ticker="PETR4" class="rt-price">38,91</span> <span data-ticker-pct="PETR4" class="rt-pct" style="color:#ff1744">-0.33% ▼</span></span><span class="rt-item"><strong class="rt-sym">VALE3</strong> <span data-ticker="VALE3" class="rt-price">54,59</span> <span data-ticker-pct="VALE3" class="rt-pct" style="color:#ff1744">-1.11% ▼</span></span><span class="rt-item"><strong class="rt-sym">ITUB4</strong> <span data-ticker="ITUB4" class="rt-price">37,97</span> <span data-ticker-pct="ITUB4" class="rt-pct" style="color:#00c853">+0.96% ▲</span></span><span class="rt-item"><strong class="rt-sym">BTC</strong> <span data-ticker="BTC" class="rt-price">260.874,00</span> <span data-ticker-pct="BTC" class="rt-pct" style="color:#00c853">+3.39% ▲</span></span><span class="rt-item"><strong class="rt-sym">ETH</strong> <span data-ticker="ETH" class="rt-price">8.267,28</span> <span data-ticker-pct="ETH" class="rt-pct" style="color:#00c853">+4.75% ▲</span></span><span class="rt-item"><strong class="rt-sym">SOL</strong> <span data-ticker="SOL" class="rt-price">326,50</span> <span data-ticker-pct="SOL" class="rt-pct" style="color:#00c853">+3.00% ▲</span></span></div></div><!-- TICKER_END --></div>
+  <div class="ticker-wrap"><!-- TICKER_START --><div class="rt-track"><div class="rt-group"><span class="rt-item"><strong class="rt-sym">IBOV</strong> <span data-ticker="IBOV" class="rt-price">125.430,00</span> <span data-ticker-pct="IBOV" class="rt-pct" style="color:#ff1744">-0.66% ▼</span></span><span class="rt-item"><strong class="rt-sym">PETR4</strong> <span data-ticker="PETR4" class="rt-price">38,91</span> <span data-ticker-pct="PETR4" class="rt-pct" style="color:#ff1744">-0.33% ▼</span></span><span class="rt-item"><strong class="rt-sym">VALE3</strong> <span data-ticker="VALE3" class="rt-price">54,59</span> <span data-ticker-pct="VALE3" class="rt-pct" style="color:#ff1744">-1.11% ▼</span></span><span class="rt-item"><strong class="rt-sym">ITUB4</strong> <span data-ticker="ITUB4" class="rt-price">37,97</span> <span data-ticker-pct="ITUB4" class="rt-pct" style="color:#00c853">+0.96% ▲</span></span><span class="rt-item"><strong class="rt-sym">BTC</strong> <span data-ticker="BTC" class="rt-price">259.932,00</span> <span data-ticker-pct="BTC" class="rt-pct" style="color:#00c853">+3.47% ▲</span></span><span class="rt-item"><strong class="rt-sym">ETH</strong> <span data-ticker="ETH" class="rt-price">8.276,44</span> <span data-ticker-pct="ETH" class="rt-pct" style="color:#00c853">+6.40% ▲</span></span><span class="rt-item"><strong class="rt-sym">SOL</strong> <span data-ticker="SOL" class="rt-price">325,60</span> <span data-ticker-pct="SOL" class="rt-pct" style="color:#00c853">+3.20% ▲</span></span></div><div class="rt-group"><span class="rt-item"><strong class="rt-sym">IBOV</strong> <span data-ticker="IBOV" class="rt-price">125.430,00</span> <span data-ticker-pct="IBOV" class="rt-pct" style="color:#ff1744">-0.66% ▼</span></span><span class="rt-item"><strong class="rt-sym">PETR4</strong> <span data-ticker="PETR4" class="rt-price">38,91</span> <span data-ticker-pct="PETR4" class="rt-pct" style="color:#ff1744">-0.33% ▼</span></span><span class="rt-item"><strong class="rt-sym">VALE3</strong> <span data-ticker="VALE3" class="rt-price">54,59</span> <span data-ticker-pct="VALE3" class="rt-pct" style="color:#ff1744">-1.11% ▼</span></span><span class="rt-item"><strong class="rt-sym">ITUB4</strong> <span data-ticker="ITUB4" class="rt-price">37,97</span> <span data-ticker-pct="ITUB4" class="rt-pct" style="color:#00c853">+0.96% ▲</span></span><span class="rt-item"><strong class="rt-sym">BTC</strong> <span data-ticker="BTC" class="rt-price">259.932,00</span> <span data-ticker-pct="BTC" class="rt-pct" style="color:#00c853">+3.47% ▲</span></span><span class="rt-item"><strong class="rt-sym">ETH</strong> <span data-ticker="ETH" class="rt-price">8.276,44</span> <span data-ticker-pct="ETH" class="rt-pct" style="color:#00c853">+6.40% ▲</span></span><span class="rt-item"><strong class="rt-sym">SOL</strong> <span data-ticker="SOL" class="rt-price">325,60</span> <span data-ticker-pct="SOL" class="rt-pct" style="color:#00c853">+3.20% ▲</span></span></div></div><!-- TICKER_END --></div>
   <header class="masthead">
     <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Modo Escuro</button>
     <h1>Radar de Investimentos</h1>
@@ -428,29 +450,29 @@
   <nav class="sticky-nav">
     <div class="nav-inner">
       <div class="tabs"><button class="tab active" data-target="todos" onclick="filtrar('todos', this)">Primeira Página (66)</button><button class="tab" data-target="eixo-0" onclick="filtrar('eixo-0', this)">Bolsa Brasil &amp; B3 (11)</button><button class="tab" data-target="eixo-1" onclick="filtrar('eixo-1', this)">Macro, Juros &amp; Câmbio (11)</button><button class="tab" data-target="eixo-2" onclick="filtrar('eixo-2', this)">Mercados Globais: Ocidente &amp; Oriente (11)</button><button class="tab" data-target="eixo-3" onclick="filtrar('eixo-3', this)">Tecnologia, IA &amp; Semicondutores (11)</button><button class="tab" data-target="eixo-4" onclick="filtrar('eixo-4', this)">Criptoativos &amp; Web3 (11)</button><button class="tab" data-target="eixo-5" onclick="filtrar('eixo-5', this)">Teses &amp; Divergências de Mercado (11)</button></div>
-      <input type="search" id="busca" placeholder="Buscar manchete, fonte..." oninput="buscar()">
+      <span class="busca-wrap"><input type="search" id="busca" placeholder="Buscar manchete, fonte..." oninput="buscar()"><button type="button" id="buscaLimpar" class="busca-limpar" onclick="limparBusca()" aria-label="Limpar busca" title="Limpar busca (Esc)">×</button></span>
     </div>
   </nav>
   <main>
     <section class="hero-front" data-eixo="hero">
-          <article class="hero-main searchable">
+          <article class="hero-main searchable" data-busca="ibovespa hoje ao vivo: bolsa sobe 1% e retoma os 165 mil pontos - infomoney  infomoney">
             <div class="kicker">MANCHETE DO DIA • Bolsa Brasil &amp; B3</div>
-            <h2 class="hero-title"><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNYTVwR3ZlbWhsV0VQMmc2WlMyMEtITzdfVmNqT0J1RUNRUS0xd1RGS2VuSnI1aVc5VHhvUW9aUEdIclBRNTFwNTFDR1Z0bGxtYXRsdzdsWkQ0NTVsZGRTZDlaeC0yd25ublJCd0NyNFpzVGJwSFR6RlZYTE5kelZ6bVBzWTdHTFlXSl9SQmZDbGlDOVZnTGExc0ZBZU9jc0JibC0tZGdncXlaREFHLVN1Q1V6alE?oc=5" target="_blank" rel="noopener">Ibovespa sobe 0,7% e interrompe sequência de quatro quedas - Agência Brasil</a></h2>
-            <p class="hero-summary">Ibovespa sobe 0,7% e interrompe sequência de quatro quedas</p>
-            <div class="meta-footer">Agência Brasil</div>
+            <h2 class="hero-title"><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxNZmFKTEpPOFdvRklSQ1cxS2g5dTRtaFV4U0xxWTIwTGtvMC1hRmpZTFE5clpRYlpqelVZZzZ3MUliWGNFLWFkNl9qV1V5Vkpxa0NYRGtCd25hZkpSeUlsaDFaTmVKOXl6SGZzYXBEaVVkY0lYeEZzRVVLOVgtSDA4WnpFOTRJYjF6VWUxR191RQ?oc=5" target="_blank" rel="noopener">Ibovespa Hoje Ao Vivo: Bolsa sobe 1% e retoma os 165 mil pontos - InfoMoney</a></h2>
+            <p class="hero-summary">Ibovespa Hoje Ao Vivo: Bolsa sobe 1% e retoma os 165 mil pontos</p>
+            <div class="meta-footer">InfoMoney</div>
           </article>
           <aside class="hero-side">
-            <article class="lead-side-card searchable">
+            <article class="lead-side-card searchable" data-busca="bc considera cenario de selic mantida em 13,75% pelo menos ate agosto de 2027 - infomoney  infomoney">
               <div class="meta"><span class="badge">InfoMoney</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:27</span></div>
               <h3><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxPc0JDVk1JRXRaZEZXaHZvWWdIWlJmTUZ6TVpBVVV1MUlETUhqSmpDOHlJMDdNQ2I4RFc3aWlLWEFobkpWTXc3WUlYcnNjV0dFN1VoZGZiMFhUdzNoOXk3akJiaGRLN24tYjBxN1NHV2RYYjRsaVU0bVNoZ0x0NDNYaFBXV1FMbmxSY2Rqc3VBdGVZb1ZyMDZBcVFZd1QtamtJdk53NHE2VHRJR2xFX0lXeXNtYV_SAboBQVVfeXFMTW9rVHBER0RZMmExYXNxbnppanNVREc0R01TNTY2WWpiNUtDOXRZOFJoWERrTDBJNVd2RXVKenA0dHhhclBjLXd1VjVpVlF0UkNzdFI2dndSMlk1SU40clJRYkFMVlVLUkJZOVp6bGh0WUhLODU2c0c4dnBoWFh1Z010Qi03Zkx0X0N3V2RyaFR1QnROZ1Y3UXNtMHBDS3RESVFlTFhtNHF4bjRYM3plbTFmbHR1MllURUV3?oc=5" target="_blank" rel="noopener">BC considera cenário de Selic mantida em 13,75% pelo menos até agosto de 2027 - InfoMoney</a></h3>
               <p>BC considera cenário de Selic mantida em 13,75% pelo menos até agosto de 2027 InfoMoney</p>
             </article>
-            <article class="lead-side-card searchable">
+            <article class="lead-side-card searchable" data-busca="watch live: commerce secretary howard lutnick testifies to senate amid nvidia scandal - npr  npr">
               <div class="meta"><span class="badge">NPR</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:23</span></div>
               <h3><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPb29yTXNyOWJwY3VmNTBQQmNORVducDhNUVdxYnB1Z3hQT1BZMHp1bjhtY1hnVUtSNFZmY2l4UjlBZlpUUmJaVE5qQmlwRHBOcU1BWnl5TGZDaktvNzExQWt0eVJHUVk5aC01eXpiSDdqdnQ4QUZBTE1QMDVvbklwYTdMS242MDNXQzFYZERaYXk4U3RP?oc=5" target="_blank" rel="noopener">WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal - NPR</a></h3>
               <p>WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal NPR</p>
             </article>
-            <article class="lead-side-card searchable">
+            <article class="lead-side-card searchable" data-busca="crypto crash punishes trump-backed firms over aggressive bitcoin bets - reuters  reuters">
               <div class="meta"><span class="badge">Reuters</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:08</span></div>
               <h3><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQQXZGM0doT3hEc1JNSWIzTGxmNFlxUkV4Ty0tSjB1WVZtbXE1U0JrTlV3X1hDNXY4bGlYYVFXSzVKWWRMN1VyaEJGVEhSTWFEWmM0TmE2NkZGRHdlaWVrVU9idmlfeURwYzBxQmpFQm1BVDlTNmJGODQxYUlDVGRPeTdSVlpzM0g0Z2gwRWFyNEphX0tCaHhEcE1md3UxcUhaZ1NhakNPLWZabGI3MmFQTFlXRVc?oc=5" target="_blank" rel="noopener">Crypto crash punishes Trump-backed firms over aggressive bitcoin bets - Reuters</a></h3>
               <p>Crypto crash punishes Trump-backed firms over aggressive bitcoin bets Reuters</p>
@@ -460,241 +482,241 @@
         <section class="eixo" data-eixo="eixo-0">
           <h2 class="eixo-titulo">Bolsa Brasil &amp; B3 (Ações / FIIs / Dividendos)</h2>
           <div class="grid">
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Agência Brasil</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">19:52</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNYTVwR3ZlbWhsV0VQMmc2WlMyMEtITzdfVmNqT0J1RUNRUS0xd1RGS2VuSnI1aVc5VHhvUW9aUEdIclBRNTFwNTFDR1Z0bGxtYXRsdzdsWkQ0NTVsZGRTZDlaeC0yd25ublJCd0NyNFpzVGJwSFR6RlZYTE5kelZ6bVBzWTdHTFlXSl9SQmZDbGlDOVZnTGExc0ZBZU9jc0JibC0tZGdncXlaREFHLVN1Q1V6alE?oc=5" target="_blank" rel="noopener">Ibovespa sobe 0,7% e interrompe sequência de quatro quedas - Agência Brasil</a></h3>
-              </div>
-              <p>Ibovespa sobe 0,7% e interrompe sequência de quatro quedas Agência Brasil</p>
-            </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ibovespa hoje ao vivo: bolsa sobe 1% e retoma os 165 mil pontos - infomoney  infomoney">
               <div>
                 <div class="meta"><span class="badge">InfoMoney</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:11</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxNZmFKTEpPOFdvRklSQ1cxS2g5dTRtaFV4U0xxWTIwTGtvMC1hRmpZTFE5clpRYlpqelVZZzZ3MUliWGNFLWFkNl9qV1V5Vkpxa0NYRGtCd25hZkpSeUlsaDFaTmVKOXl6SGZzYXBEaVVkY0lYeEZzRVVLOVgtSDA4WnpFOTRJYjF6VWUxR191RQ?oc=5" target="_blank" rel="noopener">Ibovespa Hoje Ao Vivo: Bolsa sobe 1% e retoma os 165 mil pontos - InfoMoney</a></h3>
               </div>
               <p>Ibovespa Hoje Ao Vivo: Bolsa sobe 1% e retoma os 165 mil pontos InfoMoney</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ibovespa sobe 0,7% e interrompe sequencia de quatro quedas - agencia brasil  agencia brasil">
+              <div>
+                <div class="meta"><span class="badge">Agência Brasil</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">19:52</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNYTVwR3ZlbWhsV0VQMmc2WlMyMEtITzdfVmNqT0J1RUNRUS0xd1RGS2VuSnI1aVc5VHhvUW9aUEdIclBRNTFwNTFDR1Z0bGxtYXRsdzdsWkQ0NTVsZGRTZDlaeC0yd25ublJCd0NyNFpzVGJwSFR6RlZYTE5kelZ6bVBzWTdHTFlXSl9SQmZDbGlDOVZnTGExc0ZBZU9jc0JibC0tZGdncXlaREFHLVN1Q1V6alE?oc=5" target="_blank" rel="noopener">Ibovespa sobe 0,7% e interrompe sequência de quatro quedas - Agência Brasil</a></h3>
+              </div>
+              <p>Ibovespa sobe 0,7% e interrompe sequência de quatro quedas Agência Brasil</p>
+            </article>
+            <article class="card searchable" data-busca="ibovespa avanca em sessao positiva para ativos brasileiros - valor economico  valor economico">
               <div>
                 <div class="meta"><span class="badge">Valor Econômico</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:03</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNR0J5aFRuamdkbXlaRC1nOUpjR0FOSERxbV93dWl6TF9PckNGYWc4VHJOTTVyU2pZU1VzVGhsQXZ2SFYxXzIxNXVuUURSSWVKckZEeU1aWHl4blAzYzFBdE5zUEhSWHhvc0x1MzNFb2Q2cjU5bEtCQkxpOHI5TWJEd3prQkJ0enBwZzhjdGEtWi1fbEpPcUpQTFhPR01DWjlROE5SaG9ON0laMXRFdFhrMXVGMlBIbk3SAcYBQVVfeXFMT2V3Vlhva0E0dUE3S1ptMXI1TXA0RHN4ZUVTWFBxaDVvTC1zc3lNVGRuZnN6Nl9xUTFYQmctcEJqVFJqTkxZVEhoQXpVaUZOWlgta3h2aDhQSUlzWWViV0J4Wm5hX05PUDhIQ3NDVF9ZVkYzTTE5Y0U2VnpKU25CUDlITkFjS0ZOQVRQMWlXWmlkbVRQV2pkbVdQV2dqclpUbzVFeXhuQll3TGlLekJFdkRUR0NJX2doakJrOTZ0ZFBybFdJUGJR?oc=5" target="_blank" rel="noopener">Ibovespa avança em sessão positiva para ativos brasileiros - Valor Econômico</a></h3>
               </div>
               <p>Ibovespa avança em sessão positiva para ativos brasileiros Valor Econômico</p>
             </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Estadão</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:58</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcW9QQVVFLVZuRThwV2h3ZzNVY01uUjhtODZZaENYZUFadEJnRmZLX25TODZFU09NMFMwSVVJRzdTUVpmWGkwLW9oZW42SUNJeTZlaFFxNGhYYjk5N1hFcXVVbUNpWkZhcUtWRlBaSXg2bGFaRjZ3aEtnTGlrT1lRaXFqaEY4eDVYX3k3WWM3ck5Ccnl6UjV3M1JOTDRIQmxHeVlNTXNvY0lFZmVGN19hZzNfVUVPQ3pybFdidE81TWU2NGdES253TFpkLWlsY2xfdVBR0gHYAUFVX3lxTE5PZnBGcHRmcGdkWnloaXhnUVpvZll1aXgyTG1rQTlrS0hodUZGV2dxeXJBQXd6ZjBPYktlNGFkOUVSM2YxNU9yMkV0bE9GVWMyYVBINnBrTHI0S2s0RmhUVFBpb2pOVFh0VHU3UTVmVHJac0ZXZVREdTJodlVuMlNzNjBCSW8xLXQ1RklnUGNmVktiQTV3anBOdG93Y0h6Ti05ZUNScmlzOWZHRk10ZmxTRXAwTk1zbHlzYkV2X25OQjd5M0xrMmNjdUU4SS1FMXpEeGdaZVJ4SA?oc=5" target="_blank" rel="noopener">Ibovespa hoje busca pistas sobre o futuro da Selic de olho nos juros na Europa - Estadão</a></h3>
-              </div>
-              <p>Ibovespa hoje busca pistas sobre o futuro da Selic de olho nos juros na Europa Estadão</p>
-            </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">TradeMap</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:15</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE1RMDFEbWhJUlBIVG5IbThkbW80c2xJVEJyQnA0ZGZrQTY5Q1B1UFc0OW9lV2RLM2U5UjVSY3JMMkpKRDRCVmxjTktnZW1RSVFicGlpYlBjMjU?oc=5" target="_blank" rel="noopener">Ibovespa abre em alta em meio ao Relatório de Política Monetária do Banco Central - TradeMap</a></h3>
-              </div>
-              <p>Ibovespa abre em alta em meio ao Relatório de Política Monetária do Banco Central TradeMap</p>
-            </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">brasilagro.com.br</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">04:29</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOYWhSSmhlaFJ6TTRNcmpYRmNOYXUybXRsTHVPelpXOEpWVXVycmV5SXRyWFBKbElNb2dScFM4OUR1bW9IU001SzQwVGN4WFZoYUV1WU96aFZScVRVVEJxZUtMaUlNeGkxMGYxMG1XSnFiWmI2ZDFDdUN1UmRmNjhiZURRT1RtMlNJaXNCS0o2ZmNKX2FU?oc=5" target="_blank" rel="noopener">Dólar sobe e fecha a R$ 5,77; Ibovespa avança 0,70% - brasilagro.com.br</a></h3>
-              </div>
-              <p>Dólar sobe e fecha a R$ 5,77; Ibovespa avança 0,70% brasilagro.com.br</p>
-            </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ibovespa sobe pela 2ª sessao seguida e dolar cai: veja o que move os mercados - exame  exame">
               <div>
                 <div class="meta"><span class="badge">Exame</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:10</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9XMm1jbFVLUldoNkl2ZGc2TG0zNUU0NVZGN0VEdHVSMWkwc2NMbng0RXk2cUpUc1g4Sm0xQjB5UHdDb1JnaE5KQ3lUdjc4R1ZDWXdaWDN6NklWQWc0bTNuNWF1R3hUaTZlTEpj?oc=5" target="_blank" rel="noopener">Ibovespa sobe pela 2ª sessão seguida e dólar cai: veja o que move os mercados - Exame</a></h3>
               </div>
               <p>Ibovespa sobe pela 2ª sessão seguida e dólar cai: veja o que move os mercados Exame</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ibovespa hoje busca pistas sobre o futuro da selic de olho nos juros na europa - estadao  estadao">
+              <div>
+                <div class="meta"><span class="badge">Estadão</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:58</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcW9QQVVFLVZuRThwV2h3ZzNVY01uUjhtODZZaENYZUFadEJnRmZLX25TODZFU09NMFMwSVVJRzdTUVpmWGkwLW9oZW42SUNJeTZlaFFxNGhYYjk5N1hFcXVVbUNpWkZhcUtWRlBaSXg2bGFaRjZ3aEtnTGlrT1lRaXFqaEY4eDVYX3k3WWM3ck5Ccnl6UjV3M1JOTDRIQmxHeVlNTXNvY0lFZmVGN19hZzNfVUVPQ3pybFdidE81TWU2NGdES253TFpkLWlsY2xfdVBR0gHYAUFVX3lxTE5PZnBGcHRmcGdkWnloaXhnUVpvZll1aXgyTG1rQTlrS0hodUZGV2dxeXJBQXd6ZjBPYktlNGFkOUVSM2YxNU9yMkV0bE9GVWMyYVBINnBrTHI0S2s0RmhUVFBpb2pOVFh0VHU3UTVmVHJac0ZXZVREdTJodlVuMlNzNjBCSW8xLXQ1RklnUGNmVktiQTV3anBOdG93Y0h6Ti05ZUNScmlzOWZHRk10ZmxTRXAwTk1zbHlzYkV2X25OQjd5M0xrMmNjdUU4SS1FMXpEeGdaZVJ4SA?oc=5" target="_blank" rel="noopener">Ibovespa hoje busca pistas sobre o futuro da Selic de olho nos juros na Europa - Estadão</a></h3>
+              </div>
+              <p>Ibovespa hoje busca pistas sobre o futuro da Selic de olho nos juros na Europa Estadão</p>
+            </article>
+            <article class="card searchable" data-busca="ibovespa futuro sobe 0,68% apos bc cortar projecao do pib - istoe dinheiro  istoe dinheiro">
               <div>
                 <div class="meta"><span class="badge">ISTOÉ DINHEIRO</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:11</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9DT0lraFpWc0hKOG04NG9JYWhZLWc4MFJkLVJfQmVSOHRQQllYemNIWVhkMUlqbzdkX1VPcDM2MU9qZnhCaXEtcFpzeWh5NWs3MWd6VG9tZWFSOGIwd0JITzQ1N2NmMEVZQ3phWWRjbTF1ZEJMazYtTjNVMHdLM0E?oc=5" target="_blank" rel="noopener">Ibovespa Futuro sobe 0,68% após BC cortar projeção do PIB - ISTOÉ DINHEIRO</a></h3>
               </div>
               <p>Ibovespa Futuro sobe 0,68% após BC cortar projeção do PIB ISTOÉ DINHEIRO</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ibovespa abre em alta em meio ao relatorio de politica monetaria do banco central - trademap  trademap">
+              <div>
+                <div class="meta"><span class="badge">TradeMap</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:15</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE1RMDFEbWhJUlBIVG5IbThkbW80c2xJVEJyQnA0ZGZrQTY5Q1B1UFc0OW9lV2RLM2U5UjVSY3JMMkpKRDRCVmxjTktnZW1RSVFicGlpYlBjMjU?oc=5" target="_blank" rel="noopener">Ibovespa abre em alta em meio ao Relatório de Política Monetária do Banco Central - TradeMap</a></h3>
+              </div>
+              <p>Ibovespa abre em alta em meio ao Relatório de Política Monetária do Banco Central TradeMap</p>
+            </article>
+            <article class="card searchable" data-busca="ibovespa sobe 1% com politica monetaria mundial no radar; dolar cai - cnn brasil  cnn brasil">
               <div>
                 <div class="meta"><span class="badge">CNN Brasil</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:48</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPNnllbmZwN0t1cFpsVVpkOGxMOVpHS0RzdDdKY1BvNU56XzlTMERqYjNtM21hLVd0TFZHdGlncVdqR1Z3VEluWTNfbFVPRFdkZkU5RWhacjZpNmphbzNqTjNZSldwNEkwRVQ2UEhabjQ0R01kVEp4eWU4V3AzdWoxaHFPdXA5cmRCeGJpY2ZNUkY5cUt3eEc2YjFLdmRrRnJaLXB5Tldn?oc=5" target="_blank" rel="noopener">Ibovespa sobe 1% com política monetária mundial no radar; dólar cai - CNN Brasil</a></h3>
               </div>
               <p>Ibovespa sobe 1% com política monetária mundial no radar; dólar cai CNN Brasil</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="dolar sobe e fecha a r$ 5,77; ibovespa avanca 0,70% - brasilagro.com.br  brasilagro.com.br">
               <div>
-                <div class="meta"><span class="badge">VEJA</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:42</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQSHpvYTVUemdpM2Utb1hwMWtBNE85NE5VMTlVSGZDRy1VdGdmTUtLQjJfMXJPaTRpeWFNUURjMmRwU0tJU256cWhLb3ktUTRpSUt3TUEzQlhJQXhJOVJOSG9qalFYT25Ga1NkSTBMRTN4LUQ0YTNMc3dXTTU1ZWFqZy1RTG15b0pkRUFXdV9IVEg0bU5uVkhuRFM2RGdhRVZBbzZkeEZB?oc=5" target="_blank" rel="noopener">Ibovespa sobe 1,20% e avança em meio à avaliação do cenário econômico - VEJA</a></h3>
+                <div class="meta"><span class="badge">brasilagro.com.br</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">04:29</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOYWhSSmhlaFJ6TTRNcmpYRmNOYXUybXRsTHVPelpXOEpWVXVycmV5SXRyWFBKbElNb2dScFM4OUR1bW9IU001SzQwVGN4WFZoYUV1WU96aFZScVRVVEJxZUtMaUlNeGkxMGYxMG1XSnFiWmI2ZDFDdUN1UmRmNjhiZURRT1RtMlNJaXNCS0o2ZmNKX2FU?oc=5" target="_blank" rel="noopener">Dólar sobe e fecha a R$ 5,77; Ibovespa avança 0,70% - brasilagro.com.br</a></h3>
               </div>
-              <p>Ibovespa sobe 1,20% e avança em meio à avaliação do cenário econômico VEJA</p>
+              <p>Dólar sobe e fecha a R$ 5,77; Ibovespa avança 0,70% brasilagro.com.br</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ibovespa futuro sobe com relatorio de politica monetaria, galipolo e durigan no radar - infomoney  infomoney">
               <div>
                 <div class="meta"><span class="badge">InfoMoney</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:13</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNd1J2UWFsWDJiZURPd3JRWEQ0bmlheG1TWGdobHJTcGhKSUVqcU1fR0pxZzlLMktMWTgzNXBUNGxnZk55d1F5aUlNbnV4X05Yd3V5Y0hEcmFTTTg0b2hsNVNpMTRFVVA2UFpnZ2J3cE5yZHFUQXdDamJXbExZU1ViUkw5ai1wMEE3UUplZjh3cU1vMFJTYTYzNnJDWXRBazE4RFRxWUNvTHFVRndtT0dncFVlazNHZ1J6YjZwY2NPQUnSAcYBQVVfeXFMTUZGSzFiUmVSR09OQy1nb0JZSGpINmtvRFRmSC1xOS1tdEJlYnI3a2pKOGppSklQT3pHRElpRG1DdmtBRl84WFZnM0FHM3BMNTJxSVRHcmI1S1hPRjRZOTF1aVBLU1ZwMGFoMGI3bkJuUS0zRWlIMmZHNFBhNXRNcDFiYjFwSVNreUhEZnd4aEZDWlJnaGQ2OTdJZW1qMy1rbHVvc1UwMEFzWlh1VjVvMWRjUktMX0hVU2lxV1VjYkZUam9kTXZ3?oc=5" target="_blank" rel="noopener">Ibovespa Futuro sobe com Relatório de política monetária, Galípolo e Durigan no radar - InfoMoney</a></h3>
               </div>
               <p>Ibovespa Futuro sobe com Relatório de política monetária, Galípolo e Durigan no radar InfoMoney</p>
             </article>
+            <article class="card searchable" data-busca="ibovespa sobe 1,20% e avanca em meio a avaliacao do cenario economico - veja  veja">
+              <div>
+                <div class="meta"><span class="badge">VEJA</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:42</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQSHpvYTVUemdpM2Utb1hwMWtBNE85NE5VMTlVSGZDRy1VdGdmTUtLQjJfMXJPaTRpeWFNUURjMmRwU0tJU256cWhLb3ktUTRpSUt3TUEzQlhJQXhJOVJOSG9qalFYT25Ga1NkSTBMRTN4LUQ0YTNMc3dXTTU1ZWFqZy1RTG15b0pkRUFXdV9IVEg0bU5uVkhuRFM2RGdhRVZBbzZkeEZB?oc=5" target="_blank" rel="noopener">Ibovespa sobe 1,20% e avança em meio à avaliação do cenário econômico - VEJA</a></h3>
+              </div>
+              <p>Ibovespa sobe 1,20% e avança em meio à avaliação do cenário econômico VEJA</p>
+            </article>
           </div>
         </section>
         <section class="eixo" data-eixo="eixo-1">
           <h2 class="eixo-titulo">Macro, Juros &amp; Câmbio (Brasil)</h2>
           <div class="grid">
-            <article class="card searchable">
+            <article class="card searchable" data-busca="bc considera cenario de selic mantida em 13,75% pelo menos ate agosto de 2027 - infomoney  infomoney">
               <div>
                 <div class="meta"><span class="badge">InfoMoney</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:27</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxPc0JDVk1JRXRaZEZXaHZvWWdIWlJmTUZ6TVpBVVV1MUlETUhqSmpDOHlJMDdNQ2I4RFc3aWlLWEFobkpWTXc3WUlYcnNjV0dFN1VoZGZiMFhUdzNoOXk3akJiaGRLN24tYjBxN1NHV2RYYjRsaVU0bVNoZ0x0NDNYaFBXV1FMbmxSY2Rqc3VBdGVZb1ZyMDZBcVFZd1QtamtJdk53NHE2VHRJR2xFX0lXeXNtYV_SAboBQVVfeXFMTW9rVHBER0RZMmExYXNxbnppanNVREc0R01TNTY2WWpiNUtDOXRZOFJoWERrTDBJNVd2RXVKenA0dHhhclBjLXd1VjVpVlF0UkNzdFI2dndSMlk1SU40clJRYkFMVlVLUkJZOVp6bGh0WUhLODU2c0c4dnBoWFh1Z010Qi03Zkx0X0N3V2RyaFR1QnROZ1Y3UXNtMHBDS3RESVFlTFhtNHF4bjRYM3plbTFmbHR1MllURUV3?oc=5" target="_blank" rel="noopener">BC considera cenário de Selic mantida em 13,75% pelo menos até agosto de 2027 - InfoMoney</a></h3>
               </div>
               <p>BC considera cenário de Selic mantida em 13,75% pelo menos até agosto de 2027 InfoMoney</p>
             </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Investimentos Inteligentes</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:00</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBuNVcyU2p1bkdiT2dWalBDWWtHYk00VUhtR0E2WGNkVndBdW1TYU1wN0l5eHEyZ3puNWNRRHRZeDdmZmNTUzBLNzFhV3EwdGRPeEs2WVNldGZaTktlLUpUUnpyeV9adUdZSGU1REZBaGFiczDSAXhBVV95cUxQYWFuWjdGS1pZd28ybGs3Sm1jY3pHcnVqOFJRTzlBLWI2WHdKT2Q4ZzV2SGQ0b0V5d1hLM1FwcjJWR2JpcGdZY0tGemxPNFVucmpaN21qTW4yMTk5dGZMRWNyQ3MwY2dibUZmaFlWMFhfZ3BLSjJON0k?oc=5" target="_blank" rel="noopener">Selic em 2027: o que dizem as projeções do mercado - Suno - Investimentos Inteligentes</a></h3>
-              </div>
-              <p>Selic em 2027: o que dizem as projeções do mercado    Suno - Investimentos Inteligentes</p>
-            </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">ISTOÉ DINHEIRO</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:07</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBhZUY4MG5mb1pYUldBcXBSNi02aDVzME1uN1NFRG1NVmFGVjhCMzhyTGJiTGsxUVV1Q1g2VU8xbVpYTWhlVnhuQmhlZ2Y4ZXcybEdxd2tfeC1EZS1pc3lMZEdiVTd3eTJlZklVcGpkMA?oc=5" target="_blank" rel="noopener">BC considera Selic a 13,75% até agosto de 2027 e a 13% no fim do ano - ISTOÉ DINHEIRO</a></h3>
-              </div>
-              <p>BC considera Selic a 13,75% até agosto de 2027 e a 13% no fim do ano ISTOÉ DINHEIRO</p>
-            </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Estadão</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">04:56</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUkJxcndzWHNrUUdEcXRUYTIxMjRXSThfNWxRal94VnBKczJPZjRIRVlxdzN0NWxyMVFpX2hVaGNPLWk4aHhTdWdhNENMbkNlQzNYd0U4akxzNURfV2JEN3JYa2xSTkwyVWJ0Q0pkdEhzV3k5VkZYdGNMOXJKZ0ZlY0VNcm5RcHdWVzhpMG44bEVXOXJadURoRWVSekR3bWRHTVBBemkzbHFTeFZXOHpVdFNiQmRDWC1CRklpRnY0TmVCYlQ5ck85RlJSVE0zZGFXQ3loeWtTOHRueGRScjJEYUo5cFI3dHJHeDdV?oc=5" target="_blank" rel="noopener">Banco Central justifica Selic estacionada enquanto Europa e Japão fecham o ano dos juros - Estadão</a></h3>
-              </div>
-              <p>Banco Central justifica Selic estacionada enquanto Europa e Japão fecham o ano dos juros Estadão</p>
-            </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Exame</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">05:04</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNaGtYd2ZvNElUQ3pkYmowYk5nOWZ6TEFhZmlCOTRqWkhTVHozN2NzQ1Zfb3RfeFdadnR5N2piS2VvNlVuclg1MW1ZVm4yTFNacjAxUFUtVi1XcVNxNEZOemZoUW00UG9qX3E4TWZUVlo2ek5WbWdYQi02TmpuYzQyWGVRU1pldkpYMFFicTQ3MjdkcFBTQVFnQXdIQU5GdHlSYnJiNlA5Zy16dXo2amN3bG5OVQ?oc=5" target="_blank" rel="noopener">Quanto custa financiar o carro mais barato do Brasil com a Selic a 13,75% - Exame</a></h3>
-              </div>
-              <p>Quanto custa financiar o carro mais barato do Brasil com a Selic a 13,75% Exame</p>
-            </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Nord Investimentos</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:57</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMWZrSmFNMUJXN0xjMU1vcm1NampmbG1NSEp4N2FyUS14Yk9JMTJDZGdib1g2dFY5Tm14bFRDWXVQYWdBMFJ3dnFZRlJkSk5jZ1V1MUR3cTI0NUZEZTdsbk1VWkpzNGhHTHpnMFY2NUpwVHFFenRXVVRsVWtyR0swSVlJQ0RXcG5FT2Zz0gGQAUFVX3lxTFBKMlpTZGI2RHlUTVBJcWJEUXgtYjhaaXBjUzRnYmV4SWRpbm9QalFrZTdTVE8wbzVVSTVSNjN1U0JNREhUS1QtbjJTQWY2X2tfQ3JDd3NES1pNSWlVU0tpUVFOcjJuNUtOVE9pMHdZblAyVkNGTXFzbUtDVnc1aEhVTVJZcmhVNEp6anpoSzdEXw?oc=5" target="_blank" rel="noopener">O que move a Bolsa: a Selic ou os juros longos? - Nord Investimentos</a></h3>
-              </div>
-              <p>O que move a Bolsa: a Selic ou os juros longos? Nord Investimentos</p>
-            </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="az quest ve retomada dos cortes da selic so no 2º trimestre de 2027 - suno - investimentos inteligentes az quest ve retomada dos cortes da selic so no 2º trimestre de 2027    suno - investimentos inteligentes investimentos inteligentes">
               <div>
                 <div class="meta"><span class="badge">Investimentos Inteligentes</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:42</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQTE9SckprdDNuWm9DT2k0SnBzWl92SGVfakRGbTdibEZzdXJBc2hxZnpIdHJpM2dxaWVaaEZUZC1HQzA4c1c0dDVCeFpfdWVnZlNBRS0xaWJ4cmVqMjVBcGJlS2ZVNWtucV9FUUNWWW9SYWYwTmJPSmRUWlpkV0ZZeTlURDZMZGPSAYwBQVVfeXFMTXJqaWJZeTNxZ0lKSk9TVG91aDA5Q25FLS1PSWNoUTNEcnpieDBoSkFJdXYyNUR2NmhwbVVkV0NiNlBuQzI5UzBDdlhxTXNzWWFWb3E4TkppcW51eWpzWHNIek9TUDZlQWxoeEt2Y2tXOWtZTDVmeXJfYm0ta0JFdGkxWEZINGpTRnN1Slo?oc=5" target="_blank" rel="noopener">AZ Quest vê retomada dos cortes da Selic só no 2º trimestre de 2027 - Suno - Investimentos Inteligentes</a></h3>
               </div>
               <p>AZ Quest vê retomada dos cortes da Selic só no 2º trimestre de 2027    Suno - Investimentos Inteligentes</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="bc considera selic a 13,75% ate agosto de 2027 e a 13% no fim do ano - istoe dinheiro  istoe dinheiro">
+              <div>
+                <div class="meta"><span class="badge">ISTOÉ DINHEIRO</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:07</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBhZUY4MG5mb1pYUldBcXBSNi02aDVzME1uN1NFRG1NVmFGVjhCMzhyTGJiTGsxUVV1Q1g2VU8xbVpYTWhlVnhuQmhlZ2Y4ZXcybEdxd2tfeC1EZS1pc3lMZEdiVTd3eTJlZklVcGpkMA?oc=5" target="_blank" rel="noopener">BC considera Selic a 13,75% até agosto de 2027 e a 13% no fim do ano - ISTOÉ DINHEIRO</a></h3>
+              </div>
+              <p>BC considera Selic a 13,75% até agosto de 2027 e a 13% no fim do ano ISTOÉ DINHEIRO</p>
+            </article>
+            <article class="card searchable" data-busca="banco central justifica selic estacionada enquanto europa e japao fecham o ano dos juros - estadao  estadao">
+              <div>
+                <div class="meta"><span class="badge">Estadão</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">04:56</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUkJxcndzWHNrUUdEcXRUYTIxMjRXSThfNWxRal94VnBKczJPZjRIRVlxdzN0NWxyMVFpX2hVaGNPLWk4aHhTdWdhNENMbkNlQzNYd0U4akxzNURfV2JEN3JYa2xSTkwyVWJ0Q0pkdEhzV3k5VkZYdGNMOXJKZ0ZlY0VNcm5RcHdWVzhpMG44bEVXOXJadURoRWVSekR3bWRHTVBBemkzbHFTeFZXOHpVdFNiQmRDWC1CRklpRnY0TmVCYlQ5ck85RlJSVE0zZGFXQ3loeWtTOHRueGRScjJEYUo5cFI3dHJHeDdV?oc=5" target="_blank" rel="noopener">Banco Central justifica Selic estacionada enquanto Europa e Japão fecham o ano dos juros - Estadão</a></h3>
+              </div>
+              <p>Banco Central justifica Selic estacionada enquanto Europa e Japão fecham o ano dos juros Estadão</p>
+            </article>
+            <article class="card searchable" data-busca="quanto custa financiar o carro mais barato do brasil com a selic a 13,75% - exame  exame">
+              <div>
+                <div class="meta"><span class="badge">Exame</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">05:04</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNaGtYd2ZvNElUQ3pkYmowYk5nOWZ6TEFhZmlCOTRqWkhTVHozN2NzQ1Zfb3RfeFdadnR5N2piS2VvNlVuclg1MW1ZVm4yTFNacjAxUFUtVi1XcVNxNEZOemZoUW00UG9qX3E4TWZUVlo2ek5WbWdYQi02TmpuYzQyWGVRU1pldkpYMFFicTQ3MjdkcFBTQVFnQXdIQU5GdHlSYnJiNlA5Zy16dXo2amN3bG5OVQ?oc=5" target="_blank" rel="noopener">Quanto custa financiar o carro mais barato do Brasil com a Selic a 13,75% - Exame</a></h3>
+              </div>
+              <p>Quanto custa financiar o carro mais barato do Brasil com a Selic a 13,75% Exame</p>
+            </article>
+            <article class="card searchable" data-busca="o que move a bolsa: a selic ou os juros longos? - nord investimentos  nord investimentos">
+              <div>
+                <div class="meta"><span class="badge">Nord Investimentos</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:57</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMWZrSmFNMUJXN0xjMU1vcm1NampmbG1NSEp4N2FyUS14Yk9JMTJDZGdib1g2dFY5Tm14bFRDWXVQYWdBMFJ3dnFZRlJkSk5jZ1V1MUR3cTI0NUZEZTdsbk1VWkpzNGhHTHpnMFY2NUpwVHFFenRXVVRsVWtyR0swSVlJQ0RXcG5FT2Zz0gGQAUFVX3lxTFBKMlpTZGI2RHlUTVBJcWJEUXgtYjhaaXBjUzRnYmV4SWRpbm9QalFrZTdTVE8wbzVVSTVSNjN1U0JNREhUS1QtbjJTQWY2X2tfQ3JDd3NES1pNSWlVU0tpUVFOcjJuNUtOVE9pMHdZblAyVkNGTXFzbUtDVnc1aEhVTVJZcmhVNEp6anpoSzdEXw?oc=5" target="_blank" rel="noopener">O que move a Bolsa: a Selic ou os juros longos? - Nord Investimentos</a></h3>
+              </div>
+              <p>O que move a Bolsa: a Selic ou os juros longos? Nord Investimentos</p>
+            </article>
+            <article class="card searchable" data-busca="economia mais fraca e inflacao mais alta: o dilema do bc para cortar a selic - veja  veja">
               <div>
                 <div class="meta"><span class="badge">VEJA</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:17</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNMUdhcGxiWHA1TzlBVmxDSVh2ZkN1UjhEM2VNdk5iLTZ3OHR2UWdGcEpYLWRZVW9xWlF3algzTkhkUjNxTFlYR2VTVWVPcDFNQjlNcHdhM05WcTNaYS1rdmRxT1ZxRWdWVDYxZXNRVlNiWXRlSVdKQWJqdVg2dkdYeXVrV2JWM3gzLTZlbG43eFVVTVpOclB3MTZTWEdwU3RJMV82SkRJWlFqMFNHVkw2UjQtRHRzSFVFZ3NIQzVUVzAyR3pSa0dV?oc=5" target="_blank" rel="noopener">Economia mais fraca e inflação mais alta: O dilema do BC para cortar a Selic - VEJA</a></h3>
               </div>
               <p>Economia mais fraca e inflação mais alta: O dilema do BC para cortar a Selic VEJA</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="rpm testa timing de corte da selic - bom dia mercado  bom dia mercado">
               <div>
                 <div class="meta"><span class="badge">Bom Dia Mercado</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">02:18</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxORFBfZXBQblMxQ3hlYjh4YnpQQzdiU3RGR0pQby1zWk5JNkhlclZNOWc0YU1VYzZWQ2lxdVgzcER4Y3FCTk1qUFNNbTFUTnpxdFA0QzFSUUs3U0EzZFNDTTFGN3Bkd3duQXd0b1VHalNkMlRJLV8yaVNSVUtTaEROZk5tTEo5Y0V5?oc=5" target="_blank" rel="noopener">RPM testa timing de corte da Selic - Bom Dia Mercado</a></h3>
               </div>
               <p>RPM testa timing de corte da Selic Bom Dia Mercado</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="mega da virada: quanto rende r$ 1 bilhao na poupanca, lci e selic - ache concursos  ache concursos">
               <div>
                 <div class="meta"><span class="badge">Ache Concursos</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:14</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPSDNBampPZGZVOS1icXFEOVE1VU9UOWltLTBWcFg5UkVnUDZfUDhDOE0xalRPZTBBb053ODRKWEpNX0c1ZHowOGF5VGR2WHRFdWVyQWNHOEJaaFBMa3BCOHF6X1lMM1BGcXRfcXZwWHZxZXF3dmgxaDk1S2pjRUpBRDZkRHFwcUh6Q0ZXamZfZFdRQmp2LUFHaFY5aUdkcUZmUGdtb3Fn?oc=5" target="_blank" rel="noopener">Mega da Virada: quanto rende R$ 1 bilhão na poupança, LCI e Selic - Ache Concursos</a></h3>
               </div>
               <p>Mega da Virada: quanto rende R$ 1 bilhão na poupança, LCI e Selic Ache Concursos</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="investsmart xp projeta manutencao da taxa selic em 13,75% apos divulgacao de ata neutra do copom - brasil inovador  brasil inovador">
               <div>
                 <div class="meta"><span class="badge">Brasil Inovador</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">05:20</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQ2ozdEctZDVFRldaZ3V1Y1dJUkRZNzVzQ3BKd0RqZWo1enB4dVUzc2gwa21BTEtDX050bDFYd3NwcnhteUk1MDZDbWFTUnZiUzZrRGVPV3QtS0l3MDZ2QnJOcDNWY1R3SWxjbHFaU1NoeWNSUWxkUkxGN1ZqYlNvSGRpRGNiRkdtUUdEQl83RW1Wd1Mxb3k4aVVleTBGOFY0VUdFaTZ4UkJsY2hZVzRrMU9SY05oazhZb2Q3MG1pX1lsc1E?oc=5" target="_blank" rel="noopener">InvestSmart XP projeta manutenção da taxa Selic em 13,75% após divulgação de ata neutra do Copom - Brasil Inovador</a></h3>
               </div>
               <p>InvestSmart XP projeta manutenção da taxa Selic em 13,75% após divulgação de ata neutra do Copom Brasil Inovador</p>
             </article>
+            <article class="card searchable" data-busca="credito mais caro e selic sem corte a vista pressionam planos das empresas para 2027 - jornaltribuna.com.br  jornaltribuna.com.br">
+              <div>
+                <div class="meta"><span class="badge">jornaltribuna.com.br</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">07:10</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNN25LeUJ6YzJySFM3NDZPUEpQcGlsNkItcGdoaGxObUdicDlhWE5LdVNHZUx1UjEyb296Ymh2aVZQWkUxeF9PUTB6VkdGSzl6TF9MRWxCVmxZcThXTUZRZmZaWTFWRG1OMG9nRVhaZzRZTHFIbTFPbUhsRjMtTjVZazdsNG9CUnJQeGRtbHdtaGF2TUwwNXowU3pqMTNFSTBMc2pORGQwRHlwOGJkNWVDdkZfdEs1MktoTzZ3aDA4VkF6cnlVdWc?oc=5" target="_blank" rel="noopener">Crédito mais caro e Selic sem corte à vista pressionam planos das empresas para 2027 - jornaltribuna.com.br</a></h3>
+              </div>
+              <p>Crédito mais caro e Selic sem corte à vista pressionam planos das empresas para 2027 jornaltribuna.com.br</p>
+            </article>
           </div>
         </section>
         <section class="eixo" data-eixo="eixo-2">
           <h2 class="eixo-titulo">Mercados Globais: Ocidente &amp; Oriente</h2>
           <div class="grid">
-            <article class="card searchable">
+            <article class="card searchable" data-busca="lutnick says megaspeed’s alice huang to be indicted ‘very soon’ official is testifying before congress over how sophisticated ai chips fell into hands of chinese companies radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:42</span></div>
-                <h3><a href="https://www.ft.com/content/4a7b60ce-8637-4c85-abb7-44bde0c1fb9f?syn-25a6b1a6=1" target="_blank" rel="noopener">US lawmakers grill Howard Lutnick over Nvidia chip scandal</a></h3>
+                <h3><a href="https://www.ft.com/content/4a7b60ce-8637-4c85-abb7-44bde0c1fb9f?syn-25a6b1a6=1" target="_blank" rel="noopener">Lutnick says Megaspeed’s Alice Huang to be indicted ‘very soon’</a></h3>
               </div>
-              <p>Trump administration official to be questioned by Senate banking committee over how sophisticated AI chips fell into hands of Chinese companies</p>
+              <p>Official is testifying before Congress over how sophisticated AI chips fell into hands of Chinese companies</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="sergey brin’s remaking of google the co-founder’s emergence as a key figure in the tech giant’s ai strategy has marked a shift away from the pursuit of knowledge and towards commercial goals radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">02:00</span></div>
                 <h3><a href="https://www.ft.com/content/7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0?syn-25a6b1a6=1" target="_blank" rel="noopener">Sergey Brin’s remaking of Google</a></h3>
               </div>
               <p>The co-founder’s emergence as a key figure in the tech giant’s AI strategy has marked a shift away from the pursuit of knowledge and towards commercial goals</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ai’s new model: breaking windows and then getting paid to fix them the cost of defending against proliferating cyber threats will eat into the tech’s much trumpeted economic gains radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:49</span></div>
                 <h3><a href="https://www.ft.com/content/76e1fe0b-338c-4afb-9da8-17d5bc9f2f33?syn-25a6b1a6=1" target="_blank" rel="noopener">AI’s new model: Breaking windows and then getting paid to fix them</a></h3>
               </div>
               <p>The cost of defending against proliferating cyber threats will eat into the tech’s much trumpeted economic gains</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="trump vetoes bill to release more epstein files us president says legislation would not ‘result in additional public transparency’ radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:59</span></div>
                 <h3><a href="https://www.ft.com/content/ff204306-3043-48f3-b521-2dbd0bdcd169?syn-25a6b1a6=1" target="_blank" rel="noopener">Trump vetoes bill to release more Epstein files</a></h3>
               </div>
               <p>US president says legislation would not ‘result in additional public transparency’</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="democrats probe trump doj’s ‘failure’ to investigate jensen huang case jamie raskin, who is set to lead the house judiciary committee, demands interviews with fbi and justice department officials radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">06:45</span></div>
                 <h3><a href="https://www.ft.com/content/b236bcdf-80b3-4f05-9e0c-9e54a0e0f125?syn-25a6b1a6=1" target="_blank" rel="noopener">Democrats probe Trump DoJ’s ‘failure’ to investigate Jensen Huang case</a></h3>
               </div>
               <p>Jamie Raskin, who is set to lead the House judiciary committee, demands interviews with FBI and justice department officials</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="burnham vows to replace house of lords uk prime minister announces measure as part of 10-year plan for the country radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">04:06</span></div>
                 <h3><a href="https://www.ft.com/content/467c1566-d883-44da-8f99-6ee99033cba4" target="_blank" rel="noopener">Burnham vows to replace House of Lords</a></h3>
               </div>
               <p>UK prime minister announces measure as part of 10-year plan for the country</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="burnham’s 10-year plan: the key points prime minister sets out his long-term agenda, including promises to abolish house of lords and boost council housebuilding radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:12</span></div>
                 <h3><a href="https://www.ft.com/content/40303be3-8633-4a75-a386-139af4f9093d?syn-25a6b1a6=1" target="_blank" rel="noopener">Burnham’s 10-year plan: the key points</a></h3>
               </div>
               <p>Prime minister sets out his long-term agenda, including promises to abolish House of Lords and boost council housebuilding</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ecb raises interest rates a quarter point to 2.75% central bank revises up inflation forecasts despite sharp fall in energy prices radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:49</span></div>
                 <h3><a href="https://www.ft.com/content/123215b3-f2d6-4384-893d-9215f625a83a?syn-25a6b1a6=1" target="_blank" rel="noopener">ECB raises interest rates a quarter point to 2.75%</a></h3>
               </div>
               <p>Central bank revises up inflation forecasts despite sharp fall in energy prices</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="bank of england holds rates steady at 4% monetary policy committee votes five to four to keep borrowing costs unchanged following a recent drop in oil prices radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:01</span></div>
                 <h3><a href="https://www.ft.com/content/dfed6b96-75fa-4269-a9f5-87b4fc890cfb?syn-25a6b1a6=1" target="_blank" rel="noopener">Bank of England holds rates steady at 4%</a></h3>
               </div>
               <p>Monetary Policy Committee votes five to four to keep borrowing costs unchanged following a recent drop in oil prices</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="eu fines tiktok almost €2bn for being too addictive brussels levies highest digital penalty yet and orders changes to app’s infinite scroll and autoplay functions radar">
               <div>
                 <div class="meta"><span class="badge">Radar</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:00</span></div>
                 <h3><a href="https://www.ft.com/content/cdc92a44-2db5-48e3-963c-b3421eb0bb69?syn-25a6b1a6=1" target="_blank" rel="noopener">EU fines TikTok almost €2bn for being too addictive</a></h3>
               </div>
               <p>Brussels levies highest digital penalty yet and orders changes to app’s infinite scroll and autoplay functions</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="5 charts that defined global markets in 2026 - barron&#x27;s  barron&#x27;s">
               <div>
                 <div class="meta"><span class="badge">Barron&#x27;s</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:55</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPZDhydlVJWUtSMXF3TC1QaU1EZFBHNVRxa3I5QjV4WS1Jc3AwWGlEUzRhUkFITHlBTGh6NkV3SEk3a0w3QWtJZElPZDJiLVNjY0ZwTEZOQWdXSlpSMUZvRjUxS0ltNS1nRjIzTGd4UTNLaV83WWdBNERpbXMxSXpnem9xRXZxNUpVRmpheTlueEZlMXdmYW9NMmRpdlk1eU90ZkRuZ0NKQQ?oc=5" target="_blank" rel="noopener">5 Charts That Defined Global Markets in 2026 - Barron&#x27;s</a></h3>
@@ -706,77 +728,77 @@
         <section class="eixo" data-eixo="eixo-3">
           <h2 class="eixo-titulo">Tecnologia, IA &amp; Semicondutores</h2>
           <div class="grid">
-            <article class="card searchable">
+            <article class="card searchable" data-busca="watch live: commerce secretary howard lutnick testifies to senate amid nvidia scandal - npr  npr">
               <div>
                 <div class="meta"><span class="badge">NPR</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:23</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPb29yTXNyOWJwY3VmNTBQQmNORVducDhNUVdxYnB1Z3hQT1BZMHp1bjhtY1hnVUtSNFZmY2l4UjlBZlpUUmJaVE5qQmlwRHBOcU1BWnl5TGZDaktvNzExQWt0eVJHUVk5aC01eXpiSDdqdnQ4QUZBTE1QMDVvbklwYTdMS242MDNXQzFYZERaYXk4U3RP?oc=5" target="_blank" rel="noopener">WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal - NPR</a></h3>
               </div>
               <p>WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal NPR</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="nvidia stock gets a well-timed boost ahead of lutnick’s senate grilling - barron&#x27;s  barron&#x27;s">
               <div>
                 <div class="meta"><span class="badge">Barron&#x27;s</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:40</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOR001S2pGdGdaNHR4UzhKc1NEY0U1eHkyQVp3RGlyc2xDc1B4QkpoYUU5bHljNE9lbW5mdWZzZUVsdUozeXd5UVJmV2pfUjJKX0hrTF9GM0RxdXNRN0xsc2NrVmlZZ1ZQcmExaXlHOFg3bDZZLWZJQlZQQlVuQW5TM013?oc=5" target="_blank" rel="noopener">Nvidia Stock Gets a Well-Timed Boost Ahead of Lutnick’s Senate Grilling - Barron&#x27;s</a></h3>
               </div>
               <p>Nvidia Stock Gets a Well-Timed Boost Ahead of Lutnick’s Senate Grilling Barron&#x27;s</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="nvidia stock got cut in half — and the bond market saw it coming: chart of the day - yahoo finance  yahoo finance">
+              <div>
+                <div class="meta"><span class="badge">Yahoo Finance</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:10</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxQbEx4alJuR2d1TnBZamlwaUp5cl9QUnJWQ1NvTjV2REZzMy1JSW0yNHBUVFdyRHdsT05NYXpXQkwzM3BEdUp1YzlkczJrb3c1eEd3b1E3OVk5UEx6UHIybk1nQWtCVm9oS1ppX3dzS0Z0MXFCVnVDQnVOdzluOU51MTlFSDRXdlpMeThnazVkMTlLNEFzN0JUQ2FhZ05EQkw0X0YzbWZLYWZ1WkFQeEc1R2hhU2hWdzY1Y3pjREY4MGJ0Vnc1OU90QVdld1Fkd25uSnQ4?oc=5" target="_blank" rel="noopener">Nvidia stock got cut in half — and the bond market saw it coming: Chart of the Day - Yahoo Finance</a></h3>
+              </div>
+              <p>Nvidia stock got cut in half — and the bond market saw it coming: Chart of the Day Yahoo Finance</p>
+            </article>
+            <article class="card searchable" data-busca="nvidia’s stock plunge: how the jensen huang scandal unfolded - cnn  cnn">
               <div>
                 <div class="meta"><span class="badge">CNN</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">06:22</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOTHNVZGNEZ09QNkdXTnhhM0hWRmlpUWFSNEJVWmZzejU0bzNpVW1JV3ZpV0lCNGRjTHUtQlBuYTVROTlEVXE4LU9hXzI0YXRhOXJhbXdLN1VXSUtOelBSNGRpcnJoZ2RzX25Xc1NYcnVZc2RJSlNqRVdmTktkaS1NNHBld0JaSTZmYXozclI3dTFHRHA2X2tES3EzQUU?oc=5" target="_blank" rel="noopener">Nvidia’s stock plunge: How the Jensen Huang scandal unfolded - CNN</a></h3>
               </div>
               <p>Nvidia’s stock plunge: How the Jensen Huang scandal unfolded CNN</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="here&#x27;s what $1,257 invested in nvidia today could be worth by 2031 - nasdaq  nasdaq">
               <div>
-                <div class="meta"><span class="badge">WSJ</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:30</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPYi1EdUY0bm8xMjh2MmhoTWE5SThfbG9iMWFlTXRhcHIzTFhjY0xINlVJak54aUQ3aGhtaUNSZ2hkalBTVlZWaTllcXU3eVAtZDBfc2N1YTNmVURRNUZ5eXB5eENYTHcyWElmc2RzNWdCdlNCZnlWNGxhZ3lwVGlQSWR2SndmT1NnWWNLNUpKQ3lfUTNNb2JLeFJiUWgySkJoSU1kcm1SNWRadFZ4b0I1SmZB?oc=5" target="_blank" rel="noopener">China’s Military Orders Nvidia AI Chips for Robots and Drones Despite U.S. Bans | The 10-Point for Dec. 16 - WSJ</a></h3>
+                <div class="meta"><span class="badge">Nasdaq</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:20</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQbmNlbzd5bmZyRGFKNXZQeENDOWwzY2FQNFBBbzdMR1pkaVJ6LTJEbzBzOVFNNHBwSmR0dFFlRWt5bm5PTTZTWkluZFdvQXJmaGxNTnZWTDFBWG9wYnV6UThxYlBOVVNZdTd3Z1BBdkhkaXh2Y29EbjZldl94TDNtbXpRVUhQN1RUTldFX0NZS2xEdFU?oc=5" target="_blank" rel="noopener">Here&#x27;s What $1,257 Invested in Nvidia Today Could Be Worth by 2031 - Nasdaq</a></h3>
               </div>
-              <p>China’s Military Orders Nvidia AI Chips for Robots and Drones Despite U.S. Bans | The 10-Point for Dec. 16 WSJ</p>
+              <p>Here&#x27;s What $1,257 Invested in Nvidia Today Could Be Worth by 2031 Nasdaq</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="cantor says “don’t sleep on” nvidia, but this firm sees nvda stock at just $100 - 24/7 wall st.  24/7 wall st.">
               <div>
-                <div class="meta"><span class="badge">Fortune</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:00</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPNDhfZ2ZnOUo0RXZXWGUwNW02UnFzRzY4bFh2d2JlWlc4VFBYY3RsckpCd09zZ2ZXejhTbVBvVEhMSXFSSDdtcG9ZemdZRTJxODJSLU9YU1NZdjdDRlVGNGU2VmQ3dnBFTE1IQnBicEpPdUdVZTFDekZaanMtc1o5TjExZmtZSWM0UFJMVzhrZGFscVBu?oc=5" target="_blank" rel="noopener">Is Nvidia shielding executives from its recent stock price decline with one-time equity grants? - Fortune</a></h3>
+                <div class="meta"><span class="badge">24/7 Wall St.</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:37</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPVVpVT2RmVTRfLWdaOTlmVkJ2eWloUUZoZ0c5ZGtTeFFMVWdxOEVCMmNFeVE2ZF9NNjhoVHpKWHpqNmhXNzBSN3Y3b09UX0lKMGlZOHlkV1N3Y3hJWm9yUV8zdlBQSDJRTEZpajZOX3RZUjl4LVhxRVhOVTVuYm1HVDZYVXJIX2g4TWVFTWNWZlc4emhCNmIwRzBOYmhHNF9vQ3JhUWhkWUpYQnJnQU1xdzRqbmxVTS0zSHc?oc=5" target="_blank" rel="noopener">Cantor Says “Don’t Sleep On” Nvidia, But This Firm Sees NVDA Stock At Just $100 - 24/7 Wall St.</a></h3>
               </div>
-              <p>Is Nvidia shielding executives from its recent stock price decline with one-time equity grants? Fortune</p>
+              <p>Cantor Says “Don’t Sleep On” Nvidia, But This Firm Sees NVDA Stock At Just $100 24/7 Wall St.</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="nvidia ceo huang acknowledged more affairs with foreigners, sources say - reuters  reuters">
               <div>
-                <div class="meta"><span class="badge">Breaking News, Latest News and Videos</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">07:04</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOT0NXZDFyQWtGYW1XNWxHWDdYMGNlMVp2MVpjYjJ2cXhLNG9wMllvVHVhNnZqSGI1YlZIWHlXdXpFbGpYZmpRcGpSN2lyeHBVeHRWenRzdVEyOEVWdkc0c0t3SGRlWU1GcV8tNnFfLUVVYkQxMnNqYWJJM2xiR0FkMjFDMjkzZWxFZkxHdU5fUllET0E4WEc5dVdB0gGfAUFVX3lxTE51dWNhSVZHNi13NmVfNDdmQ2o2UGxDQ1FmSmNSUm00eXFvRFZDdFh4dm1jQnJFd0NhT0NXNHNhU3doM2tnNnRaY2JTejBuVGpxYm1JdXFEZHpaYjFuSGNUaHBiTDNQd3VFeVhidS1LM1NYaEg1S3ItdmtaMUhBZHVIVW10bmhWbXE3R1d6NEg1QU9SM0JkMVQ5YTRXSVlsaw?oc=5" target="_blank" rel="noopener">$200M in stolen Nvidia chips recovered in California, police say - ABC News - Breaking News, Latest News and Videos</a></h3>
+                <div class="meta"><span class="badge">Reuters</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">06:29</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeElQTy1xX1c2RFNwR3JmYVZfZDhWSzI5c09mX0RtanNMUGF6R0d1aG1wdmNORzZRa3ZhdFlYcmF3dXhGQlBERmhmQ2VvWm1lRVpyUm1DYi0yZGVLZjRDNmlnbjhEal96MFQxNHd0bl9WaWxaQWpSNFFwRnZuMDd2V0ltWXZjUWN5UXhEZmw2c21TZHpLcGZwcHh2dWFoVko2a20xSU5vNGFIRG90NHJYcFk5UFB4UzNaSUVfZm1JTTlpZw?oc=5" target="_blank" rel="noopener">Nvidia CEO Huang acknowledged more affairs with foreigners, sources say - Reuters</a></h3>
               </div>
-              <p>$200M in stolen Nvidia chips recovered in California, police say    ABC News - Breaking News, Latest News and Videos</p>
+              <p>Nvidia CEO Huang acknowledged more affairs with foreigners, sources say Reuters</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="lutnick to face tough questions as nvidia scandal threatens trump’s second term agenda - nbc news  nbc news">
               <div>
                 <div class="meta"><span class="badge">NBC News</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:05</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQY3VqNXBiVTIxR0tBQWExX3R3N1BkSXhLeWFVbmg0em5XTjN6cndGclVYYXFCQXlScF9WNXRlUkhSN0t6M29MenA2aFk0ZS1BcllLQVZrOVBkMlB3czdtN3V3aVM0NVNuNTcycGNUdWRObnY2b2QzQjQ3QXVhQ1hXenB1SnJWUlNReGh1QXB1QW9BUjRSRUdZakhKNmxKQ2c?oc=5" target="_blank" rel="noopener">Lutnick to face tough questions as Nvidia scandal threatens Trump’s second term agenda - NBC News</a></h3>
               </div>
               <p>Lutnick to face tough questions as Nvidia scandal threatens Trump’s second term agenda NBC News</p>
             </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">The Motley Fool</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:00</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxNU3RqUXc1T2swcnZmZFNWRl9YQ0I2TjFOQ1pWbE1kMDZfaWg4Snk0aUtIbndiMWJGcDRPLUpDdjVmYjlEek9Od1g2WVdpdG5NQVc5SWpEUTdmcEVLeEhUNU9tWkt3cG1WdlJPb2J6Y0lIeUVFZmxlbktrQWZWWW1ZUmpUYUlqUmIzeEZCakdZUmpTMlFmbmc?oc=5" target="_blank" rel="noopener">Here&#x27;s What $1,257 Invested in Nvidia Today Could Be Worth by 2031 - The Motley Fool</a></h3>
-              </div>
-              <p>Here&#x27;s What $1,257 Invested in Nvidia Today Could Be Worth by 2031 The Motley Fool</p>
-            </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="anthropic in talks to buy $17 billion in nvidia chips - yahoo finance  yahoo finance">
               <div>
                 <div class="meta"><span class="badge">Yahoo Finance</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">06:38</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOZjJlRTVOclVzUnZESXpPbDhodk5kUEFEcDJRWHFCUmRKODBVdmhKN055T25jU3M5NXdfNE5MalJveDNGeHJlRXVEWURnMC05cS1Od3dmeWFuN1FsS3JVZk1TUTVrMU1mei11MnB4S0lFc2JUSFh4ZERWXzZNcWl3S0ZKb2RhU2NVMjgtaWhfREV5VEdJQVlBOWVOcVA0NlIxYzdBZEpUd1VsZ19ybXhOSF9nZlJQZTQ?oc=5" target="_blank" rel="noopener">Anthropic in talks to buy $17 billion in Nvidia chips - Yahoo Finance</a></h3>
               </div>
               <p>Anthropic in talks to buy $17 billion in Nvidia chips Yahoo Finance</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="senate banking chair tim scott to ask lutnick if u.s. was too slow to stop advanced nvidia chips from reaching china - cnbc  cnbc">
               <div>
                 <div class="meta"><span class="badge">CNBC</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">07:00</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBDMnVrSzRUdEZEMlpVSDJRRno1WHc2aWsxbDVkbjI0QWN5cWxGc0tsRHhLTS0tR05rZS1LUzVwdDR0Vi1SdG45Y0syRWxHVWt5dWJPOFBSVXJ2NXB0UkpVNVdqTGk0OGFHd0hqR1F1bVVhMlNRaHBCdi1yQUhYd9IBgwFBVV95cUxOTG11dTJ2c3NQNVZjXzg3TUJyamJydXBaTHVOcnFsZi1MYVFmQkQ1QVdfUjRVdUdERjZnT01uN0twUE1td1hNQUxSMHQ3ZngwdkxJSnYwQ0I3WWx4UjduTXVFMHVIcDJ2ZHZUUTdkSFFReGFfc2paOTFGdGd2dHFmVEtaWQ?oc=5" target="_blank" rel="noopener">Senate Banking chair Tim Scott to ask Lutnick if U.S. was too slow to stop advanced Nvidia chips from reaching China - CNBC</a></h3>
               </div>
               <p>Senate Banking chair Tim Scott to ask Lutnick if U.S. was too slow to stop advanced Nvidia chips from reaching China CNBC</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="is nvidia stock worth buying right now? - the motley fool  the motley fool">
               <div>
                 <div class="meta"><span class="badge">The Motley Fool</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:25</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcU94T21vUloyQzhqeHFVN05IUzIxRzF1VWN5T0hINXJ4by16Z1NXRlRqMTd6RERHTEpIdnUtcTUtblFNcDBGYXVyVU9PVVNJUjFRNGRzTF9tcy0wRnpNR3pST1d4N0hneE5SejcxcHYtQ3JpNllXWmNZS0tCOHdRcG9lWUdxWGJF?oc=5" target="_blank" rel="noopener">Is Nvidia Stock Worth Buying Right Now? - The Motley Fool</a></h3>
@@ -788,77 +810,77 @@
         <section class="eixo" data-eixo="eixo-4">
           <h2 class="eixo-titulo">Criptoativos &amp; Web3 (BTC / ETH / ETFs / Regulação)</h2>
           <div class="grid">
-            <article class="card searchable">
+            <article class="card searchable" data-busca="crypto crash punishes trump-backed firms over aggressive bitcoin bets - reuters  reuters">
               <div>
                 <div class="meta"><span class="badge">Reuters</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:08</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQQXZGM0doT3hEc1JNSWIzTGxmNFlxUkV4Ty0tSjB1WVZtbXE1U0JrTlV3X1hDNXY4bGlYYVFXSzVKWWRMN1VyaEJGVEhSTWFEWmM0TmE2NkZGRHdlaWVrVU9idmlfeURwYzBxQmpFQm1BVDlTNmJGODQxYUlDVGRPeTdSVlpzM0g0Z2gwRWFyNEphX0tCaHhEcE1md3UxcUhaZ1NhakNPLWZabGI3MmFQTFlXRVc?oc=5" target="_blank" rel="noopener">Crypto crash punishes Trump-backed firms over aggressive bitcoin bets - Reuters</a></h3>
               </div>
               <p>Crypto crash punishes Trump-backed firms over aggressive bitcoin bets Reuters</p>
             </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Fortune</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:00</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1N3QyX1pzRC1NVVMzbmZvNXlya3NINXY1RkUxU29OeGFJcWtlVjR4b3NDTmQ0a0I1RjZXV1N4R2NaTjBtTW42eUtseFVtdlNmbHdBSVp6ZHludnV2MVJmdVpuQXUzeHc?oc=5" target="_blank" rel="noopener">Current price of Bitcoin for Dec. 17, 2026 - Fortune</a></h3>
-              </div>
-              <p>Current price of Bitcoin for Dec. 17, 2026 Fortune</p>
-            </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="bitcoin faces a familiar foe as playing it safe pays nearly 5% - bloomberg.com  bloomberg.com">
               <div>
                 <div class="meta"><span class="badge">Bloomberg.com</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:17</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHNEWTVaUVY5Mk5qZERPdDhPVXVXalN4NWNTem5odGVkVFJ5MXBtVVMxdS1PQmdUb2JjZ0l0cHQwR3pCV281TkdoejhnMGlPVnNsYlNFc2hXay12QnNnQmR4Qy1BVWNaTE5SVTZFSUJ6ZFN2aEIwT2xOakZUbmlJN09YU1NtZXZUNlR4Ml80V3Y0azZ4SnQ0NHlDLXNibHFhSWk4dnJKU1pDR3A5U2VkT3BB?oc=5" target="_blank" rel="noopener">Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5% - Bloomberg.com</a></h3>
               </div>
               <p>Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5% Bloomberg.com</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="current price of bitcoin for dec. 17, 2026 - fortune  fortune">
+              <div>
+                <div class="meta"><span class="badge">Fortune</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:00</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1N3QyX1pzRC1NVVMzbmZvNXlya3NINXY1RkUxU29OeGFJcWtlVjR4b3NDTmQ0a0I1RjZXV1N4R2NaTjBtTW42eUtseFVtdlNmbHdBSVp6ZHludnV2MVJmdVpuQXUzeHc?oc=5" target="_blank" rel="noopener">Current price of Bitcoin for Dec. 17, 2026 - Fortune</a></h3>
+              </div>
+              <p>Current price of Bitcoin for Dec. 17, 2026 Fortune</p>
+            </article>
+            <article class="card searchable" data-busca="bitcoin plunges more than 10% on ai cryptography fears - mashable  mashable">
               <div>
                 <div class="meta"><span class="badge">Mashable</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">07:19</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1INHU1OWdhcXJSWW9hR21qNGVVM0tacmxkRkxGbnplMXF6T3FvczVyV2djV0NMWHlyMXkxdzFuaGJPM01hbXQydzJzOU1leEdqMUxLWFlPZ0NsSHhDenN3RDBnZjdvZHc?oc=5" target="_blank" rel="noopener">Bitcoin plunges more than 10% on AI cryptography fears - Mashable</a></h3>
               </div>
               <p>Bitcoin plunges more than 10% on AI cryptography fears Mashable</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="bitcoin price rebounds to $45,800 from wednesday’s $42,450 low as chip stocks rally - bitcoin magazine  bitcoin magazine">
               <div>
                 <div class="meta"><span class="badge">Bitcoin Magazine</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:00</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBNYlRBODRjU1Ezd1VIa21zMVE4UUF6N2VRVzlQSWZnVGRWZ1BibEVLR3VRamgwdjhCZUR3QzUxQkttdGJBVFI3V2d3QWdjM3NNQUpEbUphb09IWDRVd3BMZy15TXVpZGNOcnMwUC10bnY2eGg4YXBuUEtBd0k?oc=5" target="_blank" rel="noopener">Bitcoin Price Rebounds to $45,800 From Wednesday’s $42,450 Low as Chip Stocks Rally - Bitcoin Magazine</a></h3>
               </div>
               <p>Bitcoin Price Rebounds to $45,800 From Wednesday’s $42,450 Low as Chip Stocks Rally Bitcoin Magazine</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="bitcoin price forecast: why could btc&#x27;s recovery be short-lived? - fxstreet  fxstreet">
               <div>
                 <div class="meta"><span class="badge">FXStreet</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:11</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxPOFlieC1vUExJRjB5LVpzVTBXbnluMnVmVm8yMzRiMHF4WGNGUHdLUFZaaWZJUXhBUnF6UVJfTDJBdEZMdFVrVGdVU21oZGxEcVhoU2lTQnBpYVdZX215VUN3NEpGc0g5RmhRSkY0aTB2MDZ0c1Y1NlRybmpjY1pYUnRJVjkzbFU4WUlZSS1TdDNFSG9USE5sOUVIZGVrTUk5R21vZVQ2Z1BTWkp3Q0RqcFVsaENuVy1vTk50SkF1Y3NocUg3SzlMZklLbEdpcTdQWTFVV0VrN0FaSzVS?oc=5" target="_blank" rel="noopener">Bitcoin Price Forecast: Why could BTC&#x27;s recovery be short-lived? - FXStreet</a></h3>
               </div>
               <p>Bitcoin Price Forecast: Why could BTC&#x27;s recovery be short-lived? FXStreet</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000 - cnbc  cnbc">
               <div>
                 <div class="meta"><span class="badge">CNBC</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">18:18</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNS3VDdlZxcFF5MnJKVXVxb2JIOVJBUnZuRW11MGIxRERwbjJvdzdnSU5haUlqRHZ0VzB6OEQ5UVRiWk1QM1FYNXVwcmRXOU9UaEtlX1FadVpTOG1valBhTkJVM1FHSk12aktiYWNuQmJfNnY4SmdOT0VLN2pnZnJFa1VoUjlXdWRJZXpac3JGcmhkRE92aTlEZURJeVhLTXhTOVNVUDQ3QXc1U1NR0gGyAUFVX3lxTE1kcEd0MkpDWVRHUUhRbDJwdTU5WVh5UUUzSnEtZjJnR2pHdHhnc1JHS2pIV3FlNi1iUGFIUUlSWGg5TWpLSG9mX3dRWlJtNTZidVY5YW5SWEdJUmozd0VDeDdZZllwVnBESERwdjBGaUhBZWdvdVhtclZGclk2NEVLMVBLR1M3Nm0tV0p4ZGd5U0VLWW81NUU0azg3ZkJjc0FydTZ0NVhOMDBLcUJjOXMzSlE?oc=5" target="_blank" rel="noopener">Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000 - CNBC</a></h3>
               </div>
               <p>Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000 CNBC</p>
             </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">BeInCrypto</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:00</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBfSlZobHhXREdUTzczNHVtczQxZkp6b3BVa180UGZRcG51MmZUeXhEYXVsWGxvZlZuSUIxQTgtYTJMMHNWUVRBeFo5UFRHV2gwVXlLekZhZUJiUGlLMXZqajRVNmhaOW5lZ2pBaktiYw?oc=5" target="_blank" rel="noopener">MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling? - BeInCrypto</a></h3>
-              </div>
-              <p>MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling? BeInCrypto</p>
-            </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Yahoo Finance</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:23</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPY2FVSFgtb2ZUNnU0RU1DMUJoeDB4N1Fpci13Q0J5N2duWk5WdlI2SnpRZ2hmb0JlYW5mLU1PZmNndnJSRWFCQTl3SmZ6aUpDOWxfUlo1azBFREx2RW90VERmcnVxcUVkdk1oamFjdTJXd3hjdUstQXdwVGRoVG9jNExMQjU1NE1kbndRejl6bVZwNmFXcTNoXw?oc=5" target="_blank" rel="noopener">Bitcoin’s Fear Gauge Hits All-Time High - Yahoo Finance</a></h3>
-              </div>
-              <p>Bitcoin’s Fear Gauge Hits All-Time High Yahoo Finance</p>
-            </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="bitcoin (btc-usd) today: what&#x27;s driving the cryptocurrency&#x27;s price and what investors should watch next - 24/7 wall st.  24/7 wall st.">
               <div>
                 <div class="meta"><span class="badge">24/7 Wall St.</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:32</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxNNFI4TnBJVDZ5ZndHSWl1NFFCX0FWS3Q4a0Fsbkpza0RVbjlkUVZCUHFoRUNvSllUc3hhTnZpaGJfQllwUXJabVROUXRHcHgtd2cwNWt4d1JPNFpNaDBrM1Voc1MtRVdvcDZGWWNFcldlRHp5MlRnZHpWTW5VZ2VFWm90UnhteVphYXBVSFMyOFZNZ1Zka20xRGRYV09FYUJNQzY5S2ZMQ2dTc2VKeV85TjhKM1RIZ0pLeWxyeThtOEVOdG4tT3JRNFFNX3hfR0lMQ2tmQlh2N21TanA0?oc=5" target="_blank" rel="noopener">Bitcoin (BTC-USD) Today: What&#x27;s Driving the Cryptocurrency&#x27;s Price and What Investors Should Watch Next - 24/7 Wall St.</a></h3>
               </div>
               <p>Bitcoin (BTC-USD) Today: What&#x27;s Driving the Cryptocurrency&#x27;s Price and What Investors Should Watch Next 24/7 Wall St.</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="microstrategy moves $1.18b in bitcoin as its loss grows bigger than the company. is it selling? - beincrypto  beincrypto">
+              <div>
+                <div class="meta"><span class="badge">BeInCrypto</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:00</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBfSlZobHhXREdUTzczNHVtczQxZkp6b3BVa180UGZRcG51MmZUeXhEYXVsWGxvZlZuSUIxQTgtYTJMMHNWUVRBeFo5UFRHV2gwVXlLekZhZUJiUGlLMXZqajRVNmhaOW5lZ2pBaktiYw?oc=5" target="_blank" rel="noopener">MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling? - BeInCrypto</a></h3>
+              </div>
+              <p>MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling? BeInCrypto</p>
+            </article>
+            <article class="card searchable" data-busca="bitcoin’s fear gauge hits all-time high - yahoo finance  yahoo finance">
+              <div>
+                <div class="meta"><span class="badge">Yahoo Finance</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:23</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPY2FVSFgtb2ZUNnU0RU1DMUJoeDB4N1Fpci13Q0J5N2duWk5WdlI2SnpRZ2hmb0JlYW5mLU1PZmNndnJSRWFCQTl3SmZ6aUpDOWxfUlo1azBFREx2RW90VERmcnVxcUVkdk1oamFjdTJXd3hjdUstQXdwVGRoVG9jNExMQjU1NE1kbndRejl6bVZwNmFXcTNoXw?oc=5" target="_blank" rel="noopener">Bitcoin’s Fear Gauge Hits All-Time High - Yahoo Finance</a></h3>
+              </div>
+              <p>Bitcoin’s Fear Gauge Hits All-Time High Yahoo Finance</p>
+            </article>
+            <article class="card searchable" data-busca="bitcoin cycle &#x27;looks intact,&#x27; but $40,000 test looms, benjamin cowen says - benzinga  benzinga">
               <div>
                 <div class="meta"><span class="badge">Benzinga</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:52</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdTJVUHBDREhkRFJqcTB4RDMxdlRJRTh3blQxNS02VkFoUDlnY2JQellhTWZlYWUwUDVHdWxqdENPUFBCTy1PeDZHeUxxd0lGVGRDU01JOUZHdm44OS05eWxpUjUzRGp4WkF0NzB6cFdGSURnejI1bjJnck5Vb0JPUWR6djBRcm9tWHlhaGRxa0N3aFRMT2FETUlMbmI4Q01weXR0dy1MTVAtMk1zbkYwNUk5bnFRejFJcHlMMnlBblgxQXBtMjJiRg?oc=5" target="_blank" rel="noopener">Bitcoin Cycle &#x27;Looks Intact,&#x27; but $40,000 Test Looms, Benjamin Cowen Says - Benzinga</a></h3>
@@ -870,82 +892,82 @@
         <section class="eixo" data-eixo="eixo-5">
           <h2 class="eixo-titulo">Teses &amp; Divergências de Mercado (Bull vs. Bear)</h2>
           <div class="grid">
-            <article class="card searchable">
+            <article class="card searchable" data-busca="ai spending could keep growing and stocks could still get crushed, goldman sachs warns - yahoo finance  yahoo finance">
               <div>
                 <div class="meta"><span class="badge">Yahoo Finance</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">08:43</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxNN3VmcjBVZ1l0VkZKeHpnZHZHMzhJTVRQc2ZrQjltS3BJdHFCdjgyLTNyZk5vM3l4cmxJR1BleGVyM1huWFFxZ2xOQjZteUhPY0xrb3ZfVkdHVnZpM1NhSVQ2dmI1LVQwOEZnSDRFcGZnY3N6TmdZME50UU1mazlKY2tIQTRzX1NFc0ZwZW1SM2RFaEhDRHdPbXJXdy1YSmhZekVha081NUxsUmFWZkotSUtQSFNfODdUQkt4Wkwxa2I1c2dMVFR1OWxBcUdyVnpaUzNJQmtVYnhQUQ?oc=5" target="_blank" rel="noopener">AI spending could keep growing and stocks could still get crushed, Goldman Sachs warns - Yahoo Finance</a></h3>
               </div>
               <p>AI spending could keep growing and stocks could still get crushed, Goldman Sachs warns Yahoo Finance</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="‘growing pains, pain growing’: top strategists fear &#x27;late-cycle backdrop&#x27; of profits that look too strong for the economy - fortune  fortune">
               <div>
                 <div class="meta"><span class="badge">Fortune</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">05:00</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0lLR3MzbFRxcS1BMmd6TjIyVDdQU2lCbXBDWVRPX3pwQkhNRXpNTWpZZHA2U25pdGstenZYWWRzbVdmZ05lb1djQ3hXcWJMMW51M2RiaXh1NjI3SGRHQjJmb3RXZm1DUzBGSXBpMFotQkxEUWpvZUpkOTR5NE1iSXZ5NG42TWVqeE9RNVB4Ujg0U1h3cGlpMW9BUQ?oc=5" target="_blank" rel="noopener">‘Growing pains, pain growing’: top strategists fear &#x27;late-cycle backdrop&#x27; of profits that look too strong for the economy - Fortune</a></h3>
               </div>
               <p>‘Growing pains, pain growing’: top strategists fear &#x27;late-cycle backdrop&#x27; of profits that look too strong for the economy Fortune</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="goldman sachs 10,000 small businesses celebrates graduation of 40 iowa entrepreneurs - business record  business record">
               <div>
                 <div class="meta"><span class="badge">Business Record</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:02</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQZldaaGZ2eUpJcER6SV9xcU9tdGJCMkdRSU1PQjlsZHRlYldzZ1MwQVhBSGJKbTdsVWVBQnFsSVF0dWQ1dVFGR255ZU01X2l0ZGVtNkYtOXh3dWxtMzR1ZTgwU0RBYzJ2N0VBQWgtU2o4T0lKUVdYbDZ6SE9TeTdlTzJNRy1NVTgwNWRRa2lVcU9jOFNhY2lmY2JKeFR0bC1OSlRUNVpaQURzVEQ1TFJxU0NTdTQxdw?oc=5" target="_blank" rel="noopener">Goldman Sachs 10,000 Small Businesses celebrates graduation of 40 Iowa entrepreneurs - Business Record</a></h3>
               </div>
               <p>Goldman Sachs 10,000 Small Businesses celebrates graduation of 40 Iowa entrepreneurs Business Record</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="money matters: goldman sachs forecasts recession &amp; worst airports of the year - wkmg  wkmg">
               <div>
                 <div class="meta"><span class="badge">WKMG</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">11:20</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPQnlQd2M2UkxJR1pmbTZXTDIyTmt4cEg0M19LU1VnX3FQcElsZk1iWGdZcksxem5tRWo0TWJqcG1yRnRhZEx6dXRHZTNOYUpaamVHeG5qc3V1ajRmQXJHbHdGaFZueTdKRkY4Z2J4Q1NpamM3aW5SbjM5VGFGcFI0Z0cyS1JhT3pPREVGUXZUYlZhZGRHNmhSUnpWcS10bmpuYThFbW9fZ2ZPQ2ZETzRzV2xUTXlzaTZqcWxqcm9KdVpNaVdO?oc=5" target="_blank" rel="noopener">Money Matters: Goldman Sachs Forecasts Recession &amp; Worst Airports of the Year - WKMG</a></h3>
               </div>
               <p>Money Matters: Goldman Sachs Forecasts Recession &amp; Worst Airports of the Year WKMG</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="goldman sachs emerging markets equity insights fund q3 2026 commentary (gerix) - seeking alpha  seeking alpha">
               <div>
                 <div class="meta"><span class="badge">Seeking Alpha</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:30</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOT0NsdHlFUmVPcktoZGJ3WUdVcFltdmNvRzNpTk5BWFFvamlJMFZfVXotd0g3TUN5M3cyck44cFdVUldpZWRzcjUxVjY0NHBYdUgxbmxKVGlOTm41dmotcGhFbU1DZDRQMGdMaFBfeElxLXNNby04WTZHVnVnUTJSTk04ZklDaHI0ZmVQVVN0UGhjek1IMVMzQmh5OWFKUHh4enpLaGpjX1NaM1dYVGljVA?oc=5" target="_blank" rel="noopener">Goldman Sachs Emerging Markets Equity Insights Fund Q3 2026 Commentary (GERIX) - Seeking Alpha</a></h3>
               </div>
               <p>Goldman Sachs Emerging Markets Equity Insights Fund Q3 2026 Commentary (GERIX) Seeking Alpha</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="goldman sachs on the 3 biggest market risks right now - investing.com  investing.com">
               <div>
                 <div class="meta"><span class="badge">Investing.com</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:52</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNWlBCRHRiUXRTUHo3WUtlU2JzZjVwRmVCcS1Bb25Nd25mTWtKVXZCbGpfNmpRVHBnbUhNVHc3YTZ2eERBVGtiRU1iOW1fYVZ0VDJXbWNad3ktM1drVGd4QmQ2ODh0SGs5UFNPUWR3TVVYLWdvSkdwdHNuTWEyTmh3NnBDN3hsUmRmb25VRkFSR0V6S1ZlaXFBVU5fQ1plZ3VtU3hwLTdEZkxRODVPOC1j?oc=5" target="_blank" rel="noopener">Goldman Sachs on the 3 biggest market risks right now - Investing.com</a></h3>
               </div>
               <p>Goldman Sachs on the 3 biggest market risks right now Investing.com</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="goldman sachs sees accelerated energy infrastructure investment following hormuz disruptions - oil &amp; gas journal  oil &amp; gas journal">
               <div>
                 <div class="meta"><span class="badge">Oil &amp; Gas Journal</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">17:01</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMi8wFBVV95cUxNaXVMakdtSkRxUHBYY1FiY19Na1htVFpvRHNkZVRYNmJtaHNpOWFoZ2tpcHZKa0J5ZndDSHQtMzNIbEo3bDcxSkNXMmNqaFhFb0dFUmJoTXVRbzc1SGNzTlgyLVpDU1h6MDY2Q25FMlZ1Mm5VaWRUczFnVWtMeVEtaVJ5bmd4QTVMYml0MTNQMmJvSTJMUTZybFp5d1pHQ1Z6YlkzeHFSXzFoclp2cVhNU2FaQi1QRFFJcTJDUFJsb0x4WlJidUotQVdnV2t3b1VZN0RvTXhfX0FnTURWUWt0VUZFRjV3MTZQcFRnLW9uTG15eFk?oc=5" target="_blank" rel="noopener">Goldman Sachs sees accelerated energy infrastructure investment following Hormuz disruptions - Oil &amp; Gas Journal</a></h3>
               </div>
               <p>Goldman Sachs sees accelerated energy infrastructure investment following Hormuz disruptions Oil &amp; Gas Journal</p>
             </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="goldman sachs waives musk’s spacex lockup for potential $10.3 billion stock donation - financefeeds  financefeeds">
+              <div>
+                <div class="meta"><span class="badge">FinanceFeeds</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:56</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPVzhkQUZWZGwzLWtWSFo0N0JNZExla2NJWTdmOEtNMDhfUmNfWkFSb0t2Y2FiUDZULUt5MVo4c3VGeUEya3JDemFhekF0cTBHTm5uUmhRdEVQUERuZzhqT3JpcDAtSmZSS2trS1o1bWJBVU9sTDdZdWJpWE9Wc3VVdmZ3T1NnbTdHT2k4YklkZUhqWk1ocUV0NFlqeDhBQXdySUNfdjdnR3U3U3dq?oc=5" target="_blank" rel="noopener">Goldman Sachs Waives Musk’s SpaceX Lockup for Potential $10.3 Billion Stock Donation - FinanceFeeds</a></h3>
+              </div>
+              <p>Goldman Sachs Waives Musk’s SpaceX Lockup for Potential $10.3 Billion Stock Donation FinanceFeeds</p>
+            </article>
+            <article class="card searchable" data-busca="ex-goldman sachs banker asante kwaku berko jailed in us for bribing ghanaian officials over power plant deal - bbc  bbc">
               <div>
                 <div class="meta"><span class="badge">BBC</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">12:46</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WYi1QUHVFSER1M0VNbTZnVkhpZV9PRDRGeUw4LWt0YWxiZmszZnhXei1oNk1OeUR3aHlLM2FhLTlpd1FYV0lrT3RaVGFKYUUzTXlyVlZSZnNUYTg?oc=5" target="_blank" rel="noopener">Ex-Goldman Sachs banker Asante Kwaku Berko jailed in US for bribing Ghanaian officials over power plant deal - BBC</a></h3>
               </div>
               <p>Ex-Goldman Sachs banker Asante Kwaku Berko jailed in US for bribing Ghanaian officials over power plant deal BBC</p>
             </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">Bloomberg.com</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">14:16</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQbks0TkZ0cE5QYUxTcFVxbTNPSkU3OFdkYnBZRERNTzZfUnBnbzdCWmFFckRGcm5PeS1fV0k2TldDcjhXck9BNEpyVndGeDRmb2o4QzhrUHhyV1o3MmxPM2FmeDFNOGVqWU5sV3ZXU1NJdndsYjVveDcxNVRnMFZtVmNTdm5KTjEtNnZjTjdmcVhIdzJUZXBHQmZIODNvN2liRnE1QlpaMXZTTWRKdGxHag?oc=5" target="_blank" rel="noopener">Goldman, Apollo in Talks on $17 Billion Anthropic Chip Financing Deal - Bloomberg.com</a></h3>
-              </div>
-              <p>Goldman, Apollo in Talks on $17 Billion Anthropic Chip Financing Deal Bloomberg.com</p>
-            </article>
-            <article class="card searchable">
-              <div>
-                <div class="meta"><span class="badge">EnergyNow.com</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">19:07</span></div>
-                <h3><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWWdLclFHZ2c4cHNSTG5Gb2pzM3dyUXJ0dTRfaURrRW1QcUVaeVNOWEJxQmtrRDRmUFhUc3YxVjI4Q1B1M2ZKb3paWExmOGx0dU4tU3VIWVV4V0VrbmI1TlhWQng2eWZkejkxdXk5LWF0RWpkNl9ET1ZWTHFxeGxfeFNMTEVTbURCSF9zNm5WTWkxZWViX3FTYUNhRk5laTA3WGxJOWszQm0?oc=5" target="_blank" rel="noopener">Goldman Sachs Raises Oil Price Forecasts, Sees Brent Upside at $140 a Barrel - EnergyNow.com</a></h3>
-              </div>
-              <p>Goldman Sachs Raises Oil Price Forecasts, Sees Brent Upside at $140 a Barrel EnergyNow.com</p>
-            </article>
-            <article class="card searchable">
+            <article class="card searchable" data-busca="best advice to drive ai adoption; goldman sets deal fee record - wsj  wsj">
               <div>
                 <div class="meta"><span class="badge">WSJ</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">09:26</span></div>
                 <h3><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQMWg5ZnNRdFJCLUVkMnVQUFh2TGg5ZHRLdnc3ZGhLanVYcy11aUFMS1RhZzd1LWM0UkwzMjNJVk1CTHlpb21BWWlyc2pGV0dYSFJUMlcxZ2lqRVlLbDRvMlFxRlFOQmJ0ZHhXS1pzd3RQSUFoWW85anlHMXZrQ2lZcGJ3NTdReEhROVV5bUFta1ZxUTFiVjdDVEpHcDN5YUhLX044Zg?oc=5" target="_blank" rel="noopener">Best Advice to Drive AI Adoption; Goldman Sets Deal Fee Record - WSJ</a></h3>
               </div>
               <p>Best Advice to Drive AI Adoption; Goldman Sets Deal Fee Record WSJ</p>
+            </article>
+            <article class="card searchable" data-busca="goldman sachs kicks off rs group coverage with buy rating - www.marketscreener.com  www.marketscreener.com">
+              <div>
+                <div class="meta"><span class="badge">www.marketscreener.com</span> <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">10:30</span></div>
+                <h3><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOUlZhMHFFNXpGbVpSc25obmJRWVExMmt5dGFaY21FRE9UNjd2Y0tzazh4dlZ1aUVsMWxwdHBwX2dBcXE2MnJfOXBINGo0dnRiZGFPNE51c2d6cnI4MVlmOU9pQm5Gd0I1WUtrYWVKaFRhUEhGVzI2RmRRNldBeFVYeEJIb2RFbTRfMkJZMy00MnB1VkJVT3lWUGhzTFo1TkZlNmV2R2tUdzNjSElXT0tn?oc=5" target="_blank" rel="noopener">Goldman Sachs Kicks Off RS Group Coverage with Buy Rating - www.marketscreener.com</a></h3>
+              </div>
+              <p>Goldman Sachs Kicks Off RS Group Coverage with Buy Rating www.marketscreener.com</p>
             </article>
           </div>
         </section>
@@ -982,22 +1004,82 @@
   </div>
 
 <script>
+  let _eixoAtivo = 'todos';
+  function normalizar(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function _textoCard(el) {
+    if (el.dataset && el.dataset.busca) return el.dataset.busca;
+    return normalizar(el.innerText);
+  }
+  function _garantirAvisoBusca() {
+    let el = document.getElementById('buscaVazia');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'buscaVazia';
+      el.className = 'busca-vazia';
+      const nav = document.querySelector('nav.sticky-nav');
+      if (nav && nav.parentNode) nav.parentNode.insertBefore(el, nav.nextSibling);
+      else document.body.insertBefore(el, document.body.firstChild);
+    }
+    return el;
+  }
   function filtrar(eixoId, btn) {
+    _eixoAtivo = eixoId;
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    const hero = document.querySelector('.hero-front');
-    if (hero) hero.style.display = (eixoId === 'todos') ? 'grid' : 'none';
-    document.querySelectorAll('.eixo').forEach(sec => {
-      sec.style.display = (eixoId === 'todos' || sec.getAttribute('data-eixo') === eixoId) ? 'block' : 'none';
+    if (btn) btn.classList.add('active');
+    aplicarFiltros();
+  }
+  function aplicarFiltros() {
+    const inp = document.getElementById('busca');
+    const q = normalizar(inp.value).trim();
+    const temTermo = q.length > 0;
+
+    document.querySelectorAll('.hero-front, .eixo').forEach(bloco => {
+      const permitido = (_eixoAtivo === 'todos' || bloco.getAttribute('data-eixo') === _eixoAtivo);
+      let visBloco = 0;
+      bloco.querySelectorAll('.searchable').forEach(card => {
+        const ok = permitido && (!temTermo || _textoCard(card).includes(q));
+        card.style.display = ok ? '' : 'none';
+        if (ok) visBloco++;
+      });
+      bloco.style.display = (permitido && visBloco > 0) ? '' : 'none';
     });
+
+    const btnLimpar = document.getElementById('buscaLimpar');
+    if (btnLimpar) btnLimpar.classList.toggle('visivel', inp.value.length > 0);
+
+    const visiveis = Array.from(document.querySelectorAll('.searchable')).filter(el => el.offsetParent !== null).length;
+    const aviso = _garantirAvisoBusca();
+    if (temTermo && visiveis === 0) {
+      aviso.textContent = 'Nenhuma notícia encontrada para “' + inp.value + '”.';
+      aviso.style.display = '';
+    } else {
+      aviso.style.display = 'none';
+    }
   }
   function buscar() {
-    const q = document.getElementById('busca').value.toLowerCase().trim();
-    document.querySelectorAll('.searchable').forEach(el => {
-      const txt = el.innerText.toLowerCase();
-      el.style.display = (!q || txt.includes(q)) ? '' : 'none';
-    });
+    if (document.getElementById('busca').value.trim() && _eixoAtivo !== 'todos') {
+      _eixoAtivo = 'todos';
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      const first = document.querySelector('.tab');
+      if (first) first.classList.add('active');
+    }
+    aplicarFiltros();
   }
+  function limparBusca() {
+    const inp = document.getElementById('busca');
+    inp.value = '';
+    aplicarFiltros();
+    inp.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      const inp = document.getElementById('busca');
+      const ov = document.getElementById('newsOverlay');
+      if (inp && inp.value && !(ov && ov.classList.contains('open'))) limparBusca();
+    }
+  });
   function toggleTheme() {
     const root = document.documentElement;
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

@@ -1,4 +1,5 @@
 import html
+import unicodedata
 import re
 import os
 import json
@@ -55,6 +56,15 @@ def get_crypto_data():
 def format_ptbr(value):
     s = f"{value:,.2f}"
     return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+def _norm(s):
+    s = unicodedata.normalize("NFD", s or "")
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def _busca_item(it):
+    return _norm(" ".join([it.get("titulo") or "", it.get("resumo") or "", it.get("fonte") or ""]))
+
 
 def _escapar(s):
     return html.escape(s or "", quote=True)
@@ -119,7 +129,7 @@ def _resumo_ou_texto(it):
 def _card_html(it):
     p = f'\n              <p>{_escapar(_resumo_ou_texto(it))}</p>'
     return (
-        '            <article class="card searchable">\n'
+        f'            <article class="card searchable" data-busca="{_escapar(_busca_item(it))}">\n'
         '              <div>\n'
         f'                <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}</div>\n'
         f'                <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>\n'
@@ -131,7 +141,7 @@ def _card_html(it):
 def _lead_html(it):
     p = f'\n              <p>{_escapar(_resumo_ou_texto(it))}</p>'
     return (
-        '            <article class="lead-side-card searchable">\n'
+        f'            <article class="lead-side-card searchable" data-busca="{_escapar(_busca_item(it))}">\n'
         f'              <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}</div>\n'
         f'              <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>{p}\n'
         '            </article>'
@@ -145,7 +155,7 @@ def _montar_noticias(selecao, data_br):
     lados = [selecao[1][0], selecao[3][0], selecao[4][0]]
     parte = []
     parte.append('    <section class="hero-front" data-eixo="hero">')
-    parte.append('          <article class="hero-main searchable">')
+    parte.append(f'          <article class="hero-main searchable" data-busca="{_escapar(_busca_item(hero_item))}">')
     parte.append(f'            <div class="kicker">MANCHETE DO DIA • {EIXOS_TAB[0]}</div>')
     parte.append(f'            <h2 class="hero-title"><a href="{_escapar(hero_item["link"])}" target="_blank" rel="noopener">{_escapar(hero_item["titulo"])}</a></h2>')
     parte.append(f'            <p class="hero-summary">{_escapar(_sem_fonte(hero_item["titulo"]))}</p>')
