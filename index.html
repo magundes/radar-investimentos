@@ -47,9 +47,31 @@
     padding: 7px 0;
     letter-spacing: 0.02em;
   }
-  .ticker {
+  .ticker-wrap:hover .rt-track {
+    animation-play-state: paused;
+  }
+  .rt-track {
     display: inline-block;
+    white-space: nowrap;
     animation: scroll 38s linear infinite;
+  }
+  .rt-group {
+    display: inline-block;
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .rt-item {
+    display: inline-block;
+    margin-right: 25px;
+  }
+  .rt-sym {
+    font-weight: bold;
+    margin-right: 4px;
+  }
+  .rt-price {
+    margin-right: 4px;
   }
   .ticker span { margin: 0 22px; }
   @keyframes scroll {
@@ -280,7 +302,7 @@
 </style>
 </head>
 <body>
-<!-- TICKER_START --><div class="rt-track"><span class="rt-item"><strong class="rt-sym">IBOV</strong> <span class="rt-price">125.430</span> <span class="rt-pct" style="color:#ff1744">-0,66% ▼</span></span><span class="rt-sep">|</span><span class="rt-item"><strong class="rt-sym">PETR4</strong> <span class="rt-price">38,91</span> <span class="rt-pct" style="color:#ff1744">-0,33% ▼</span></span><span class="rt-sep">|</span><span class="rt-item"><strong class="rt-sym">VALE3</strong> <span class="rt-price">54,59</span> <span class="rt-pct" style="color:#ff1744">-1,11% ▼</span></span><span class="rt-sep">|</span><span class="rt-item"><strong class="rt-sym">ITUB4</strong> <span class="rt-price">37,97</span> <span class="rt-pct" style="color:#00c853">+0,96% ▲</span></span><span class="rt-sep">|</span><span class="rt-sep" style="border-left:2px solid #555; margin:0 10px;"></span><span class="rt-item"><strong class="rt-sym">BTC</strong> <span data-ticker="BTC" class="rt-price">259763.00</span> <span class="rt-pct" style="color:#ff1744">-0.48%</span></span><span class="rt-sep">|</span><span class="rt-item"><strong class="rt-sym">ETH</strong> <span data-ticker="ETH" class="rt-price">8077.96</span> <span class="rt-pct" style="color:#ff1744">-1.16%</span></span><span class="rt-sep">|</span><span class="rt-item"><strong class="rt-sym">SOL</strong> <span data-ticker="SOL" class="rt-price">320.80</span> <span class="rt-pct" style="color:#ff1744">-0.80%</span></span><span class="rt-sep">|</span></div><!-- TICKER_END -->
+  <div class="ticker-wrap"><div class="ticker"><span>Ibovespa Futuro recua</span> • <span>Ibovespa sobe</span> • <span>Selic e IPCA no mesmo ETF: como funciona o CDIB11 - Sun</span> • <span>dólar sobe a R$ 5,78</span> • <span>Dólar sobe a R$ 5,776</span> • <span>dólar fica em R$ 5,77</span> • <span>Ibovespa B3 sobe</span> • <span>Ibovespa Futuro recua</span> • <span>Ibovespa sobe</span> • <span>Selic e IPCA no mesmo ETF: como funciona o CDIB11 - Sun</span> • <span>dólar sobe a R$ 5,78</span> • <span>Dólar sobe a R$ 5,776</span> • <span>dólar fica em R$ 5,77</span> • <span>Ibovespa B3 sobe</span></div></div>
   <header class="masthead">
     <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Modo Escuro</button>
     <h1>Radar de Investimentos</h1>
@@ -941,25 +963,46 @@
     }
   })();
 </script>
+
 <script>
-    async function atualizarTicker() {
-        try {
-            const res = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,BTC-USD,ETH-USD");
-            const data = await res.json();
-            const map = {"DÓLAR": "USDBRL", "BTC": "BTCUSD", "ETH": "ETHUSD"};
-            document.querySelectorAll('[data-ticker]').forEach(el => {
-                const name = el.getAttribute('data-ticker');
-                if (map[name] && data[map[name]]) {
-                    const val = data[map[name]];
-                    const pct = parseFloat(val.pctChange);
-                    el.innerText = parseFloat(val.bid).toFixed(2);
-                    const pctEl = el.nextElementSibling;
-                    pctEl.innerText = pct.toFixed(2) + "%";
-                    pctEl.style.color = pct >= 0 ? "#00c853" : "#ff1744";
-                }
-            });
-        } catch(e) {}
+  async function atualizarTickerFlutuante() {
+    try {
+      const res = await fetch("https://economia.awesomeapi.com.br/last/BTC-BRL,ETH-BRL,SOL-BRL");
+      const data = await res.json();
+      const map = {
+        "BTC": "BTCBRL",
+        "ETH": "ETHBRL",
+        "SOL": "SOLBRL"
+      };
+      for (const [name, key] of Object.entries(map)) {
+        if (data[key]) {
+          const item = data[key];
+          const bid = parseFloat(item.bid);
+          const pct = parseFloat(item.pctChange);
+          const isPos = pct >= 0;
+          const arrow = isPos ? "▲" : "▼";
+          const color = isPos ? "#00c853" : "#ff1744";
+          const sign = isPos ? "+" : "-";
+
+          const priceFormatted = bid.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const pctFormatted = `${sign}${Math.abs(pct).toFixed(2)}% ${arrow}`;
+
+          document.querySelectorAll(`[data-ticker="${name}"]`).forEach(el => {
+            el.innerText = priceFormatted;
+          });
+          document.querySelectorAll(`[data-ticker-pct="${name}"]`).forEach(el => {
+            el.innerText = pctFormatted;
+            el.style.color = color;
+          });
+        }
+      }
+    } catch (e) {
+      console.error("Erro ao atualizar ticker:", e);
     }
-    setInterval(atualizarTicker, 60000);
-    </script></body>
+  }
+  setInterval(atualizarTickerFlutuante, 60000);
+  window.addEventListener('DOMContentLoaded', atualizarTickerFlutuante);
+</script>
+
+</body>
 </html>
