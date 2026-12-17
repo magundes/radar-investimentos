@@ -27,41 +27,74 @@ def get_crypto_data():
             "SOL": {"price": 1000.0, "pct": 2.1}
         }
 
+def format_ptbr(value):
+    s = f"{value:,.2f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
 def atualizar_index(eixos: list):
     with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
         template = f.read()
 
     acoes = [
-        ("IBOV", "125.430", "-0,66% ▼", "#ff1744"),
-        ("PETR4", "38,91", "-0,33% ▼", "#ff1744"),
-        ("VALE3", "54,59", "-1,11% ▼", "#ff1744"),
-        ("ITUB4", "37,97", "+0,96% ▲", "#00c853")
+        ("IBOV", 125430.0, -0.66),
+        ("PETR4", 38.91, -0.33),
+        ("VALE3", 54.59, -1.11),
+        ("ITUB4", 37.97, 0.96)
     ]
-    acoes_html = "".join([
-        f'<span class="rt-item"><strong class="rt-sym">{a[0]}</strong> <span class="rt-price">{a[1]}</span> <span class="rt-pct" style="color:{a[3]}">{a[2]}</span></span>'
-        for a in acoes
-    ])
+    
+    ticker_items = ""
+    for name, price, pct in acoes:
+        is_pos = pct >= 0
+        arrow = "▲" if is_pos else "▼"
+        color = "#00c853" if is_pos else "#ff1744"
+        sign = "+" if is_pos else "-"
+        price_str = format_ptbr(price)
+        pct_str = f"{sign}{abs(pct):.2f}% {arrow}"
+        ticker_items += (
+            f'<span class="rt-item"><strong class="rt-sym">{name}</strong> '
+            f'<span data-ticker="{name}" class="rt-price">{price_str}</span> '
+            f'<span data-ticker-pct="{name}" class="rt-pct" style="color:{color}">{pct_str}</span></span>'
+        )
 
     cryptos = get_crypto_data()
-    crypto_html = ""
     for name, q in cryptos.items():
         pct = q["pct"]
         is_pos = pct >= 0
         arrow = "▲" if is_pos else "▼"
         color = "#00c853" if is_pos else "#ff1744"
-        price_str = f"{q['price']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
         sign = "+" if is_pos else "-"
-        pct_full = f"{sign}{abs(pct):.2f}% {arrow}"
-        crypto_html += f'<span class="rt-item"><strong class="rt-sym">{name}</strong> <span data-ticker="{name}" class="rt-price">{price_str}</span> <span data-ticker-pct="{name}" class="rt-pct" style="color:{color}">{pct_full}</span></span>'
+        price_str = format_ptbr(q["price"])
+        pct_str = f"{sign}{abs(pct):.2f}% {arrow}"
+        ticker_items += (
+            f'<span class="rt-item"><strong class="rt-sym">{name}</strong> '
+            f'<span data-ticker="{name}" class="rt-price">{price_str}</span> '
+            f'<span data-ticker-pct="{name}" class="rt-pct" style="color:{color}">{pct_str}</span></span>'
+        )
 
-    single_track = acoes_html + crypto_html
-    ticker_content = f'<div class="rt-track"><div class="rt-group">{single_track}</div><div class="rt-group">{single_track}</div></div>'
+    ticker_content = (
+        f'<div class="rt-track">'
+        f'<div class="rt-group">{ticker_items}</div>'
+        f'<div class="rt-group">{ticker_items}</div>'
+        f'</div>'
+    )
     
-    template = re.sub(r'(<!-- TICKER_START -->)(.*?)(<!-- TICKER_END -->)', r'\1' + ticker_content + r'\3', template, flags=re.DOTALL)
+    template = re.sub(
+        r'(<!-- TICKER_START -->)(.*?)(<!-- TICKER_END -->)',
+        r'\1' + ticker_content + r'\3',
+        template,
+        flags=re.DOTALL
+    )
 
-    # Injeção Notícias
-    noticias_html = "".join([f'<article class="card"><h3><a href="{it["link"]}" target="_blank">{html.escape(it["titulo"])}</a></h3></article>' for eixo in eixos for it in eixo.get("itens", []) if len(it.get("titulo", "")) >= 10])
-    template = re.sub(r'(<!-- NOTICIAS_START -->)(.*?)(<!-- NOTICIAS_END -->)', r'\1' + f'<div class="grid">{noticias_html}</div>' + r'\3', template, flags=re.DOTALL)
+    noticias_html = "".join([
+        f'<article class="card"><h3><a href="{it["link"]}" target="_blank">{html.escape(it["titulo"])}</a></h3></article>'
+        for eixo in eixos for it in eixo.get("itens", []) if len(it.get("titulo", "")) >= 10
+    ])
+    template = re.sub(
+        r'(<!-- NOTICIAS_START -->)(.*?)(<!-- NOTICIAS_END -->)',
+        r'\1' + f'<div class="grid">{noticias_html}</div>' + r'\3',
+        template,
+        flags=re.DOTALL
+    )
     
     with open(INDEX_PATH, "w", encoding="utf-8") as f:
         f.write(template)

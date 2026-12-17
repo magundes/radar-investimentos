@@ -38,8 +38,9 @@
     transition: background 0.2s, color 0.2s;
   }
   .ticker-wrap {
-    background: var(--accent);
-    color: #fff;
+    background: var(--surface);
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
     overflow: hidden;
     white-space: nowrap;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -64,19 +65,14 @@
   }
   .rt-item {
     display: inline-block;
-    margin-right: 25px;
+    margin-right: 28px;
   }
   .rt-sym {
     font-weight: bold;
-    margin-right: 4px;
+    margin-right: 6px;
   }
   .rt-price {
-    margin-right: 4px;
-  }
-  .ticker span { margin: 0 22px; }
-  @keyframes scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    margin-right: 6px;
   }
   header.masthead {
     max-width: 1240px;
@@ -302,7 +298,7 @@
 </style>
 </head>
 <body>
-  <div class="ticker-wrap"><div class="ticker"><span>Ibovespa Futuro recua</span> • <span>Ibovespa sobe</span> • <span>Selic e IPCA no mesmo ETF: como funciona o CDIB11 - Sun</span> • <span>dólar sobe a R$ 5,78</span> • <span>Dólar sobe a R$ 5,776</span> • <span>dólar fica em R$ 5,77</span> • <span>Ibovespa B3 sobe</span> • <span>Ibovespa Futuro recua</span> • <span>Ibovespa sobe</span> • <span>Selic e IPCA no mesmo ETF: como funciona o CDIB11 - Sun</span> • <span>dólar sobe a R$ 5,78</span> • <span>Dólar sobe a R$ 5,776</span> • <span>dólar fica em R$ 5,77</span> • <span>Ibovespa B3 sobe</span></div></div>
+  <div class="ticker-wrap"><!-- TICKER_START --><!-- TICKER_END --></div>
   <header class="masthead">
     <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Modo Escuro</button>
     <h1>Radar de Investimentos</h1>
@@ -982,10 +978,9 @@
           const isPos = pct >= 0;
           const arrow = isPos ? "▲" : "▼";
           const color = isPos ? "#00c853" : "#ff1744";
-          const sign = isPos ? "+" : "-";
 
           const priceFormatted = bid.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-          const pctFormatted = `${sign}${Math.abs(pct).toFixed(2)}% ${arrow}`;
+          const pctFormatted = `${isPos ? "+" : "-"}${Math.abs(pct).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ${arrow}`;
 
           document.querySelectorAll(`[data-ticker="${name}"]`).forEach(el => {
             el.innerText = priceFormatted;
