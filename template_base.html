@@ -280,8 +280,7 @@
 </style>
 </head>
 <body>
-<!-- TICKER_START -->
-  <!-- TICKER_END -->
+<!-- TICKER_START --><div class="rt-track"><span class="rt-item"><strong class="rt-sym">DÓLAR</strong> <span data-ticker="DÓLAR" class="rt-price">5.76</span> <span class="rt-pct" style="color:#ff1744;">-0.37%</span></span><span class="rt-sep">|</span><span class="rt-item"><strong class="rt-sym">BTC</strong> <span data-ticker="BTC" class="rt-price">44809.17</span> <span class="rt-pct" style="color:#00c853;">+1.16%</span></span><span class="rt-sep">|</span><span class="rt-item"><strong class="rt-sym">ETH</strong> <span data-ticker="ETH" class="rt-price">1389.62</span> <span class="rt-pct" style="color:#00c853;">+0.59%</span></span><span class="rt-sep">|</span></div><!-- TICKER_END -->
   <header class="masthead">
     <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Modo Escuro</button>
     <h1>Radar de Investimentos</h1>
@@ -942,5 +941,25 @@
     }
   })();
 </script>
-</body>
+<script>
+    async function atualizarTicker() {
+        try {
+            const res = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,BTC-USD,ETH-USD");
+            const data = await res.json();
+            const map = {"DÓLAR": "USDBRL", "BTC": "BTCUSD", "ETH": "ETHUSD"};
+            document.querySelectorAll('[data-ticker]').forEach(el => {
+                const name = el.getAttribute('data-ticker');
+                if (map[name] && data[map[name]]) {
+                    const val = data[map[name]];
+                    const pct = parseFloat(val.pctChange);
+                    el.innerText = parseFloat(val.bid).toFixed(2);
+                    const pctEl = el.nextElementSibling;
+                    pctEl.innerText = pct.toFixed(2) + "%";
+                    pctEl.style.color = pct >= 0 ? "#00c853" : "#ff1744";
+                }
+            });
+        } catch(e) {}
+    }
+    setInterval(atualizarTicker, 60000);
+    </script></body>
 </html>
