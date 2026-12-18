@@ -411,6 +411,31 @@
   }
   .newsletter-open:hover { filter: brightness(1.08); }
 
+  /* ── Rodapé (links do ecossistema) ──────────────────── */
+  footer.rodape {
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+  }
+  .rodape-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 20px 26px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    text-align: center;
+  }
+  .rodape-eco { margin-top: 6px; }
+  .rodape-eco a {
+    color: var(--accent-ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+  .rodape-eco a:hover,
+  .rodape-eco a:focus-visible { border-bottom-color: var(--accent-ink); }
+
   /* ── Barra fixa de assinatura ───────────────────────── */
   .news-cta-bar {
     position: fixed;
@@ -1223,6 +1248,12 @@
       <button class="newsletter-open" type="button" onclick="abrirNews(this)">Assine a Newsletter — R$ 12/ano</button>
     </section>
   </main>
+
+  <footer class="rodape">
+    <div class="rodape-inner">Pregão Matinal • Inteligência em Investimentos
+      <div class="rodape-eco">Ecossistema <a href="https://radardoeixo.com.br" target="_blank" rel="noopener noreferrer">Radar do Eixo</a> • <a href="https://magundes.github.io/radar-modais/" target="_blank" rel="noopener noreferrer">Radar Modais</a></div>
+    </div>
+  </footer>
 
   <div class="news-cta-bar" id="newsCtaBar">
     <button class="news-cta" id="newsCta" type="button" onclick="abrirNews(this)">
