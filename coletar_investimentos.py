@@ -8,6 +8,27 @@ import gerar_jornal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import validacao_links
+import funil_estrutural
+
+
+def _carregar_env():
+    """Carrega segredos de Scripts/.env (fora do Git) para o ambiente."""
+    caminho = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    try:
+        with open(caminho, "r", encoding="utf-8", errors="replace") as f:
+            for linha in f:
+                linha = linha.strip()
+                if not linha or linha.startswith("#") or "=" not in linha:
+                    continue
+                chave, _, valor = linha.partition("=")
+                chave = chave.strip()
+                if chave and chave not in os.environ:
+                    os.environ[chave] = valor.strip().strip('"').strip("'")
+    except OSError:
+        pass
+
+
+_carregar_env()
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 
@@ -64,7 +85,15 @@ def coletar(enviar_email=True):
                             if not validacao_links.link_esta_no_ar(link):
                                 descartados_fora_do_ar += 1
                                 continue
+                            # Funil estrutural (foco "mercado"): prioriza impacto
+                            # econômico/concessão/regulação; corta ruído; PL 743
+                            # (eVTOL) recebe bônus como tese de investimento.
+                            r = funil_estrutural.pontuar(titulo, desc, nome_fonte, foco="mercado")
+                            if not r["aprovado"]:
+                                continue
                             item_d = {"titulo": titulo, "link": link}
+                            item_d["score"] = r["score"]
+                            item_d["tag"] = r["tag"]
                             if desc:
                                 item_d["resumo"] = desc[:280]
                             try:

@@ -13,13 +13,34 @@ except ImportError:
     def tem_paywall(url):
         return False
 
+
+def _carregar_env():
+    """Carrega segredos de Scripts/.env (fora do Git) para o ambiente."""
+    caminho = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    try:
+        with open(caminho, "r", encoding="utf-8", errors="replace") as f:
+            for linha in f:
+                linha = linha.strip()
+                if not linha or linha.startswith("#") or "=" not in linha:
+                    continue
+                chave, _, valor = linha.partition("=")
+                chave = chave.strip()
+                if chave and chave not in os.environ:
+                    os.environ[chave] = valor.strip().strip('"').strip("'")
+    except OSError:
+        pass
+
+
+_carregar_env()
+
 # === CONFIGURAÇÕES ===
 REPO_DIR = Path(r"C:\Users\mathe\Documents\radar-investimentos")
 INDEX_PATH = REPO_DIR / "index.html"
 TEMPLATE_PATH = REPO_DIR / "template_base.html"
 
 # === NEWSLETTER (assinatura anual Pix R$ 12) ===
-PIX_CODE = "00020126580014br.gov.bcb.pix0136cf821f77-c9ba-4efa-8eb4-e563505519fd520400005303986540512.005802BR5924Matheus Fagundes de Cast6009Sao Paulo62230519daqr1583556340398466304FD6A"
+# PIX_CODE vem do ambiente (.env, fora do Git) — nunca hardcode.
+PIX_CODE = os.getenv("PIX_CODE", "")
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdlNc0UYvXq7WoKY3d4lU29XGWYWMCbQtP0-pRgxE243u4gEw/viewform"
 
 # Ordem, titulos e limites dos 6 eixos editoriais
@@ -109,6 +130,10 @@ def _selecionar(eixos):
                 continue
             vistos.add(chave)
             selecao_item = {"titulo": titulo, "link": link, "fonte": _fonte(titulo)}
+            if it.get("score"):
+                selecao_item["score"] = it["score"]
+            if it.get("tag"):
+                selecao_item["tag"] = it["tag"]
             if tem_paywall(link):
                 selecao_item["paywall"] = True
             hora = (it.get("hora") or "").strip()
@@ -120,6 +145,9 @@ def _selecionar(eixos):
             itens.append(selecao_item)
             if len(itens) >= LIMITE_POR_EIXO[idx]:
                 break
+        # Ranking por score estrutural (foco mercado): PL 743 / concessão /
+        # regulação sobem para o topo do eixo.
+        itens.sort(key=lambda x: x.get("score", 0), reverse=True)
         selecao.append(itens)
     return selecao
 
