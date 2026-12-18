@@ -7,6 +7,12 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+try:
+    from validacao_links import tem_paywall
+except ImportError:
+    def tem_paywall(url):
+        return False
+
 # === CONFIGURAÇÕES ===
 REPO_DIR = Path(r"C:\Users\mathe\Documents\radar-investimentos")
 INDEX_PATH = REPO_DIR / "index.html"
@@ -103,6 +109,8 @@ def _selecionar(eixos):
                 continue
             vistos.add(chave)
             selecao_item = {"titulo": titulo, "link": link, "fonte": _fonte(titulo)}
+            if tem_paywall(link):
+                selecao_item["paywall"] = True
             hora = (it.get("hora") or "").strip()
             if hora:
                 selecao_item["hora"] = hora
@@ -121,6 +129,9 @@ def _hora_html(it):
         return ""
     return f' <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">{_escapar(hora)}</span>'
 
+def _selo_paywall(it):
+    return ' <span class="selo-assinante">Assinante</span>' if it.get("paywall") else ""
+
 def _resumo_ou_texto(it):
     if it.get("resumo"):
         return it["resumo"]
@@ -131,7 +142,7 @@ def _card_html(it):
     return (
         f'            <article class="card searchable" data-busca="{_escapar(_busca_item(it))}">\n'
         '              <div>\n'
-        f'                <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}</div>\n'
+        f'                <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}{_selo_paywall(it)}</div>\n'
         f'                <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>\n'
         '              </div>'
         f'{p}\n'
@@ -142,7 +153,7 @@ def _lead_html(it):
     p = f'\n              <p>{_escapar(_resumo_ou_texto(it))}</p>'
     return (
         f'            <article class="lead-side-card searchable" data-busca="{_escapar(_busca_item(it))}">\n'
-        f'              <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}</div>\n'
+        f'              <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}{_selo_paywall(it)}</div>\n'
         f'              <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>{p}\n'
         '            </article>'
     )
@@ -159,7 +170,7 @@ def _montar_noticias(selecao, data_br):
     parte.append(f'            <div class="kicker">MANCHETE DO DIA • {EIXOS_TAB[0]}</div>')
     parte.append(f'            <h2 class="hero-title"><a href="{_escapar(hero_item["link"])}" target="_blank" rel="noopener">{_escapar(hero_item["titulo"])}</a></h2>')
     parte.append(f'            <p class="hero-summary">{_escapar(_sem_fonte(hero_item["titulo"]))}</p>')
-    parte.append(f'            <div class="meta-footer">{_escapar(hero_item["fonte"])}</div>')
+    parte.append(f'            <div class="meta-footer">{_escapar(hero_item["fonte"])}{_selo_paywall(hero_item)}</div>')
     parte.append('          </article>')
     parte.append('          <aside class="hero-side">')
     for it in lados:
