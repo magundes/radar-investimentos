@@ -271,3 +271,126 @@ def atualizar_index(eixos: list):
     with open(INDEX_PATH, "w", encoding="utf-8") as f:
         f.write(template)
     print("index.html gerado com sucesso!")
+
+
+# === NEWSLETTER POR E-MAIL (HTML inline, sem CSS externo nem JS) ===
+EMAIL_NOME = "Radar de Investimentos"
+EMAIL_SUBTITULO = "Pregão Matinal • Ações, Global, Tech & Crypto"
+EMAIL_SITE = "https://pregaomatinal.com.br/"
+
+
+def _email_dek(texto, limite=180):
+    t = re.sub(r"\s+", " ", (texto or "")).strip()
+    if len(t) <= limite:
+        return t
+    jan = t[:limite]
+    fins = list(re.finditer(r"[.!?](?=\s|$)", jan))
+    if fins and fins[-1].end() >= limite * 0.5:
+        return jan[:fins[-1].end()].rstrip() + "…"
+    esp = jan.rfind(" ")
+    if esp > 0:
+        return jan[:esp].rstrip(" ,;:-–—") + "…"
+    return jan.rstrip() + "…"
+
+
+def manchetes_email(eixos, max_por_eixo=2, limite=13):
+    """Seleciona as manchetes do dia a partir do mesmo `eixos` de atualizar_index()."""
+    selecao = _selecionar(eixos)
+    if not selecao or not selecao[0]:
+        raise RuntimeError("Sem itens para o e-mail.")
+
+    def _m(it, cartola):
+        return {
+            "cartola": cartola,
+            "titulo": _sem_fonte(it["titulo"]),
+            "linha_fina": it.get("resumo") or "",
+            "link": it["link"],
+            "fonte": it.get("fonte") or "",
+        }
+
+    hero = selecao[0][0]
+    manchetes = [_m(hero, "Manchete do dia • " + html.unescape(EIXOS_TAB[0]))]
+    vistos = {hero["link"]}
+    for i, itens in enumerate(selecao):
+        n = 0
+        for it in itens:
+            if len(manchetes) >= limite:
+                break
+            if it["link"] in vistos:
+                continue
+            if n >= max_por_eixo:
+                break
+            manchetes.append(_m(it, html.unescape(EIXOS_TAB[i])))
+            vistos.add(it["link"])
+            n += 1
+        if len(manchetes) >= limite:
+            break
+    return manchetes
+
+
+def _email_item_html(m, destaque=False):
+    cartola = _escapar(html.unescape(m.get("cartola") or ""))
+    titulo = _escapar(m.get("titulo") or "")
+    dek = _email_dek(m.get("linha_fina") or "")
+    link = _escapar(m.get("link") or "#")
+    fonte = (m.get("fonte") or "").strip()
+    rotulo = _escapar(("Ler no " + fonte) if fonte else "Ler matéria")
+    if destaque:
+        tamanho, fundo, cor_cartola = "25px", "background-color:#F8F5EE;", "#7A5C22"
+    else:
+        tamanho, fundo, cor_cartola = "19px", "", "#9A7B3C"
+    dek_html = (
+        f'<p style="margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;'
+        f'line-height:1.55;color:#3B3F45;">{_escapar(dek)}</p>' if dek else ""
+    )
+    return (
+        f'<tr><td style="padding:22px 30px 18px 30px;{fundo}border-bottom:1px solid #E8E1D2;">'
+        f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.6px;'
+        f'text-transform:uppercase;color:{cor_cartola};font-weight:bold;">{cartola}</div>'
+        f'<h2 style="margin:7px 0 8px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:{tamanho};'
+        f'line-height:1.25;color:#14181D;font-weight:bold;">{titulo}</h2>'
+        f'{dek_html}'
+        f'<a href="{link}" target="_blank" rel="noopener" style="font-family:Arial,Helvetica,sans-serif;'
+        f'font-size:12px;color:#7A5C22;text-decoration:underline;">{rotulo} →</a>'
+        f'</td></tr>'
+    )
+
+
+def gerar_html_email(manchetes_ou_eixos, data_br):
+    """Newsletter em HTML inline (sem CSS externo, sem JS) do Pregão Matinal.
+
+    Aceita a lista pronta de manchetes (cartola, titulo, linha_fina, link, fonte)
+    ou a lista `eixos` de atualizar_index(). A primeira manchete é o destaque.
+    """
+    if manchetes_ou_eixos and isinstance(manchetes_ou_eixos[0], dict) and "itens" in manchetes_ou_eixos[0]:
+        manchetes = manchetes_email(manchetes_ou_eixos)
+    else:
+        manchetes = list(manchetes_ou_eixos)
+    manchetes = manchetes[:13]
+    linhas = "".join(_email_item_html(m, destaque=(i == 0)) for i, m in enumerate(manchetes))
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{EMAIL_NOME} — {_escapar(data_br)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F8F5EE;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F8F5EE;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#FFFDF8;border:1px solid #DED8C9;">
+<tr><td style="padding:30px 30px 22px 30px;background-color:#F8F5EE;border-top:4px solid #9A7B3C;border-bottom:1px solid #DED8C9;font-family:Arial,Helvetica,sans-serif;">
+<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9A7B3C;font-weight:bold;">{_escapar(EMAIL_SUBTITULO)}</div>
+<h1 style="margin:8px 0 6px 0;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#14181D;">{_escapar(EMAIL_NOME)}</h1>
+<div style="font-size:13px;color:#7A5C22;font-weight:bold;">Edição de {_escapar(data_br)}</div>
+</td></tr>
+{linhas}
+<tr><td style="padding:22px 30px 26px 30px;background-color:#F8F5EE;border-top:1px solid #DED8C9;font-family:Arial,Helvetica,sans-serif;">
+<p style="margin:0 0 6px 0;font-size:13px;line-height:1.5;color:#5B5648;">Leia a edição completa, com todas as seções, em <a href="{EMAIL_SITE}" target="_blank" rel="noopener" style="color:#7A5C22;font-weight:bold;text-decoration:underline;">pregaomatinal.com.br</a>.</p>
+<p style="margin:0;font-size:11px;color:#8A8372;">Você recebe este e-mail porque assinou a newsletter do Pregão Matinal.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>"""
