@@ -231,9 +231,9 @@ def _atualizar_noticias(template, eixos):
                       template, count=1, flags=re.DOTALL)
 
     ini = template.find("<main>")
-    fim = template.find('<section class="newsletter-box">')
+    fim = template.find("</main>")
     if ini < 0 or fim < 0 or fim < ini:
-        raise RuntimeError("Estrutura do template sem <main> ou newsletter-box.")
+        raise RuntimeError("Estrutura do template sem <main> ou </main>.")
     template = template[:ini + len("<main>")] + "\n" + corpo + "\n    " + template[fim:]
     return template
 
