@@ -54,6 +54,8 @@ def link_esta_no_ar(url):
     """
     if not url or not url.startswith("http"):
         return False
+    if "news.google.com" in url:
+        return True
     try:
         # HEAD primeiro (mais barato).
         req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
